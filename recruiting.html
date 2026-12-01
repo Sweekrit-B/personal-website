@@ -88,7 +88,7 @@ const LAYOUT = {
   dd: { x: 690, y: 516, kind: 'end', tone: 'offer' },
 }
 
-fetch('lib/recruiting.json').then((r) => r.json()).then((d) => { draw(d); drawStats(d) }).catch(() => {
+fetch('lib/recruiting.json', { cache: 'no-cache' }) // revalidate so a redeploy shows up without waiting out the 10-minute cache.then((r) => r.json()).then((d) => { draw(d); drawStats(d) }).catch(() => {
   document.getElementById('summary').textContent = 'Could not load the data.'
 })
 
