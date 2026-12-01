@@ -97,7 +97,7 @@ function draw({ updated, nodes, flows }) {
   const K = 0.55, W = 10, h = (v) => Math.max(3, v * K)
   const tone = { offer: css('--offer'), rejected: css('--rejected'), waiting: css('--waiting'), muted: css('--text-muted') }
   const N = {}
-  for (const id in LAYOUT) N[id] = { ...LAYOUT[id], ...nodes[id], in: 0, out: 0 }
+  for (const id in nodes) N[id] = { ...LAYOUT[id], ...nodes[id], in: 0, out: 0 } // only nodes present in the data are drawn
   for (const [s, t, v] of flows) { N[s].out += v; N[t].in += v }
   for (const id in N) {
     const n = N[id]
@@ -147,7 +147,7 @@ function draw({ updated, nodes, flows }) {
 
   const sum = `${N.app.v} applications · ${N.oa.v} assessments · ${N.iv.v} interviews · ${N.fr.v} final rounds · ${N.of.v} offers`
   document.getElementById('summary').innerHTML = sum.replace(/\d+/g, '<b>$&</b>')
-  document.getElementById('skDesc').textContent = `${sum}. Rejected ${N.rej.v}, waiting or no reply ${N.wait.v}, withdrew ${N.wd.v}. Offers: ${N.acc.v} accepted, ${N.dec.v} declined, ${N.dd.v} deciding.`
+  document.getElementById('skDesc').textContent = `${sum}. Rejected ${N.rej.v}, waiting or no reply ${N.wait.v}, withdrew ${N.wd.v}. Offers: ${[['acc', 'accepted'], ['dec', 'declined'], ['dd', 'deciding']].filter(([k]) => N[k]).map(([k, w]) => `${N[k].v} ${w}`).join(', ')}.`
   const d = new Date(updated + 'T00:00:00')
   document.getElementById('updated').textContent = `Updated ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
 }
