@@ -96,6 +96,7 @@
   .row .ic i { width: 8px; height: 8px; background: var(--c); box-shadow: 0 0 6px color-mix(in srgb, var(--c) 50%, transparent); }
   .row .ic img.bare { background: none; } /* the UCSD seal is already round and transparent */
   .row .ic img { display: block; width: 20px; height: 20px; object-fit: contain; background: #fff; border-radius: 2px; }
+  .row .ic svg { display: block; width: 20px; height: 20px; fill: none; stroke: var(--c); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .row .ic b { font: var(--type-title); color: var(--c); }
   .row .t { display: block; width: fit-content; font: var(--type-title); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); }
   /* Several categories: the title runs through each colour in order. */
@@ -338,6 +339,41 @@ const LOGOS = {
   'Lion Street Financial': ['lion-street.png'], 'Voicebotics AI': ['voicebotics.png'], 'Out of the Blue AI': ['outoftheblue.png'],
   'F3 Global': ['f3-global.png'], 'County of San Diego': ['sdcounty.png'], 'The Kaizen Academy': ['kaizenacademy.png'],
 }
+// Line icons for project, tool and paper rows (20 × 20 grid), keyed by the row's title. A row without one keeps the plain square.
+const ICONS = {
+  'Mars Rover Team': '<circle cx="4.2" cy="15.8" r="2.2"/><circle cx="10" cy="15.8" r="2.2"/><circle cx="15.8" cy="15.8" r="2.2"/><path d="M3 8.5h11l3 3.5H3zM6 8.5V5M3.5 2h5v3h-5zM13 8.5l2.5-5"/>',
+  'Fruit Fly Connectome RNN': '<circle cx="10" cy="4" r="2"/><path d="M10 6v11M9 8C5 6 1.5 10 3 15c3.5 1 6-2 6-7zM11 8c4-2 7.5 2 6 7-3.5 1-6-2-6-7z"/>',
+  'ML From Scratch (C++)': '<circle cx="3.5" cy="3.5" r="1.7"/><circle cx="3.5" cy="10" r="1.7"/><circle cx="3.5" cy="16.5" r="1.7"/><circle cx="16" cy="10" r="2.2"/><path d="M5 4.3l9 4.6M5.2 10h8.6M5 15.7l9-4.6"/>',
+  'TCG Application Portal': '<path d="M4 4h12v14H4zM7.5 4V2h5v2M7 11l2.2 2.2L13 9"/>',
+  'LLM Fine-Tuning Efficiency': '<path d="M2 5h8M14 5h4M2 15h3M9 15h9"/><circle cx="12" cy="5" r="2"/><circle cx="7" cy="15" r="2"/>',
+  'Climate Projections': '<circle cx="10" cy="10" r="2"/><path d="M10 4a6 6 0 0 0-6 6c0 4 3 7 8 8M10 16a6 6 0 0 0 6-6c0-4-3-7-8-8"/>',
+  'Hantavirus Modeling': '<circle cx="10" cy="10" r="4.5"/><path d="M10 5.5V2M8.5 2h3M10 14.5V18M8.5 18h3M5.5 10H2M2 8.5v3M14.5 10H18M18 8.5v3M6.8 6.8L4.5 4.5M13.2 6.8l2.3-2.3M6.8 13.2l-2.3 2.3M13.2 13.2l2.3 2.3M8.5 9h0M11.5 11h0"/>',
+  'Hotel Booking Analysis': '<path d="M2 4v13M2 14h16v3M18 14v-2.5a3 3 0 0 0-3-3H9V14"/><circle cx="5.5" cy="10.5" r="1.5"/>',
+  'Power Outage Prediction': '<path d="M10 2L5 18M10 2l5 16M3 7h14M3 7v2M17 7v2M7 12h6M7 12l8 6M13 12l-8 6"/>',
+  'Aletheia': '<rect x="1.5" y="6.5" width="17" height="7" rx="3.5" transform="rotate(-45 10 10)"/><path d="M7.5 7.5l5 5"/>',
+  'TallyUp': '<path d="M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6"/>',
+  'ML Paper Recommender': '<path d="M9 18H3V2h8l4 4v2M11 2v4h4M15.2 15.2L18 18"/><circle cx="13" cy="13" r="3"/>',
+  'Airline Satisfaction': '<path d="M10 2c1 0 1.5 1 1.5 2v4l6.5 4v2l-6.5-2v4l2 1.5V19L10 18l-3.5 1v-1.5l2-1.5v-4L2 14v-2l6.5-4V4c0-1 .5-2 1.5-2z"/>',
+  'To Do List App': '<path d="M2 4l1.5 1.5L6 3M9 4.5h9M2 10l1.5 1.5L6 9M9 10.5h9M2.5 15h3v3h-3zM9 16.5h9"/>',
+  'Bioinformatics Algos': '<path d="M6 2c0 5 8 4 8 8s-8 3-8 8M14 2c0 5-8 4-8 8s8 3 8 8M7 4h6M6 10h8M7 16h6"/>',
+  'Calendar App': '<path d="M3 4h14v14H3zM3 8.5h14M7 2v4M13 2v4M11 12h3v3h-3z"/>',
+  'Epidemics.io': '<circle cx="10" cy="10" r="2.2"/><circle cx="3.5" cy="4" r="1.5"/><circle cx="16.5" cy="4" r="1.5"/><circle cx="3.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/><path d="M4.6 5l3.7 3.5M15.4 5l-3.7 3.5M4.6 15l3.7-3.5M15.4 15l-3.7-3.5"/>',
+  'Scientific Schematics': '<path d="M2 3h6v5H2zM12 3h6v5h-6zM7 13h6v5H7zM5 8v2.5h10V8M10 10.5V13"/>',
+  'Resume Tailor': '<circle cx="4.5" cy="5" r="2.5"/><circle cx="4.5" cy="15" r="2.5"/><path d="M6.7 6.3L18 15M6.7 13.7L18 5"/>',
+  'Scientific Writing': '<path d="M3 17l1-4L14 3l3 3L7 16zM12 5l3 3"/>',
+  'Media Tools': '<path d="M2 4h16v12H2zM8 7.5v5l4.5-2.5z"/>',
+  'Natural Product ML': '<path d="M4.5 15.5C3 8 8 3 17 3c0 9-5 14-12.5 12.5zM2.5 17.5L12 8"/>',
+  'SEP & COVID-19': '<path transform="rotate(45 10 10)" d="M7.5 5h5v9h-5zM10 5V1M8 1h4M10 14v5M7.5 8h2M7.5 11h2"/>',
+  'Microbiome & NAFLD': '<rect x="5" y="6" width="13" height="8" rx="4"/><path d="M5 10c-1.5-2-2.5 2-4 0M9 6V3.5M14 6V3.5M9 14v2.5M14 14v2.5M9 10h0M12 9h0M14.5 11h0"/>',
+  'FDA Drug PK': '<path d="M3 2v15h15M5 14.5c1.5-11 4-11 6-5.5 1.5 4 3.5 5 6.5 5.2"/>',
+  'DNA Enzymes': '<path d="M6 2c0 5 8 4 8 8s-8 3-8 8M14 2c0 5-8 4-8 8s8 3 8 8M7 4h6M6 10h8M7 16h6"/>',
+  'Fusion Surrogates': '<ellipse cx="10" cy="10" rx="8.5" ry="6.5"/><ellipse cx="10" cy="10" rx="3" ry="2"/><path d="M10 3.5V8M10 12v4.5M1.5 10H7M13 10h5.5M4 5.4l3.9 3.2M16 5.4l-3.9 3.2M4 14.6l3.9-3.2M16 14.6l-3.9-3.2"/>',
+  'Fusion Correction': '<circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="3"/><path d="M9 11l8-8M14 3h3v3"/>',
+  'Scalable Oversight': '<path d="M1.5 10C5 4.5 15 4.5 18.5 10 15 15.5 5 15.5 1.5 10z"/><circle cx="10" cy="10" r="2.5"/>',
+  'LLM Fine-Tuning': '<path d="M2 5h8M14 5h4M2 15h3M9 15h9"/><circle cx="12" cy="5" r="2"/><circle cx="7" cy="15" r="2"/>',
+  'Hantavirus ML': '<circle cx="10" cy="10" r="4.5"/><path d="M10 5.5V2M8.5 2h3M10 14.5V18M8.5 18h3M5.5 10H2M2 8.5v3M14.5 10H18M18 8.5v3M6.8 6.8L4.5 4.5M13.2 6.8l2.3-2.3M6.8 13.2l-2.3 2.3M13.2 13.2l2.3 2.3M8.5 9h0M11.5 11h0"/>',
+}
+const icon = (title) => ICONS[title] ? `<svg viewBox="0 0 20 20">${ICONS[title]}</svg>` : '<i></i>'
 const MONTH = { January: 'Jan', February: 'Feb', March: 'Mar', April: 'Apr', May: 'May', June: 'Jun', July: 'Jul', August: 'Aug', September: 'Sep', October: 'Oct', November: 'Nov', December: 'Dec' }
 const shortDate = (s) => (s ? s.replace(/^(\w+)/, (m) => MONTH[m] || m) : '')
 const FIGURES = { 'Fruit Fly Connectome RNN': 'figures/fly-rnn/fly-rnn.html' }
@@ -436,7 +472,7 @@ function renderProjects(all) {
 }
 function addProject(list, p) {
   addItem(list,
-    `<button class="row" type="button" style="${tint(p.domains)}"><span class="ic" aria-hidden="true"><i></i></span><span><span class="t">${esc(p.title)}</span><span class="d">${esc(p.kind || p.year)}</span></span><span class="go in" aria-hidden="true">→</span></button>`,
+    `<button class="row" type="button" style="${tint(p.domains)}"><span class="ic" aria-hidden="true">${icon(p.title)}</span><span><span class="t">${esc(p.title)}</span><span class="d">${esc(p.kind || p.year)}</span></span><span class="go in" aria-hidden="true">→</span></button>`,
     {
       title: esc(p.title),
       meta: [esc(p.kind), esc(p.year), p.isRover ? 'Software engineer. Led the software sub-team for a year.' : ''].filter(Boolean).join(' · '),
@@ -967,6 +1003,7 @@ const PDF_SUMMARY = {
   ]
 }
 // Publications open in the focused view with the browser's PDF viewer; without JS the row still links to the journal.
+document.querySelectorAll('a.row[data-pdf]').forEach((a) => { a.querySelector('.ic').innerHTML = icon(a.querySelector('.t').textContent) })
 document.querySelectorAll('a[data-pdf]').forEach((a) => cards.set(slug(esc(a.dataset.title)), () => a.click()))
 document.querySelectorAll('a[data-pdf]').forEach((a) => a.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return
