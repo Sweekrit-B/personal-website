@@ -556,7 +556,6 @@ const EXP_PROJECTS = {
       "name": "TGLF surrogate with uncertainty",
       "tabs": "ga",
       "points": [
-        "UC San Diego capstone: a team of 4, mentored by General Atomics and San Diego Supercomputer Center scientists",
         "Built PyTorch models that stand in for TGLF, a fusion-plasma turbulence simulator",
         "Compared 7 models; the best point model reached R² 0.96 on held-out simulations",
         "Built a five-network ensemble that predicts heat and particle flux with 90% intervals",
@@ -570,8 +569,17 @@ const EXP_PROJECTS = {
         "Models trained on one DIII-D plasma failed on a second one (negative R²)",
         "Traced the failure to density gradients outside the training range at 9 of 13 radii",
         "Generated 8,000 wider-range simulations on an HPC cluster, adding magnetic geometry inputs",
-        "Retraining raised R² to 0.58–0.69 on all three fluxes, tested on 13 radii",
-        "Next: correct TGLF toward about 300 high-fidelity CGYRO simulations"
+        "Retraining raised R² to 0.58–0.69 on all three fluxes, tested on 13 radii"
+      ]
+    },
+    {
+      "name": "Team results",
+      "points": [
+        "UC San Diego capstone: a team of 4, mentored by General Atomics and San Diego Supercomputer Center scientists",
+        "The team's five-network ensemble reached R² 0.96–0.98 on held-out simulations",
+        "One network per flux cut test error by 7–22% compared with a single joint network",
+        "Surrogate error was 3–8 times smaller than TGLF's own error against CGYRO, a more detailed simulator",
+        "Next: correct TGLF toward about 300 CGYRO simulations"
       ]
     }
   ],
@@ -621,7 +629,7 @@ const EXP_PROJECTS = {
     }
   ]
 }
-const diagram = (p) => (p.diagrams || [p.diagram]).map((id) => `<figure class="rv-navpanel f-diagram"><div data-diagram="${id}"></div></figure>`).join('')
+const diagram = (p) => (p.diagrams || [p.diagram]).filter(Boolean).map((id) => `<figure class="rv-navpanel f-diagram"><div data-diagram="${id}"></div></figure>`).join('')
 const projects = (list) => list.map((p) =>
   `<section class="proj"><h3 class="proj-h">${esc(p.name)}</h3>${bullets(p.points)}${p.tabs ? `<div class="rv" data-${p.tabs}-tabs></div>` : diagram(p)}</section>`).join('')
 

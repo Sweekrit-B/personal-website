@@ -709,8 +709,7 @@
     "points": [
       "Local image, PDF, video and audio tools; no files are uploaded",
       "AI upscaling, format conversion, background removal, PDF editing and transcription",
-      "Works as a desktop app, command-line tools or right-click actions in GNOME Files",
-      "Mostly written by Claude; I chose the features, reviewed results and tested it"
+      "Works as a desktop app, command-line tools or right-click actions in GNOME Files"
     ],
     "install": "git clone https://github.com/Sweekrit-B/media-tools.git\ncd media-tools\n./install.sh",
     "domains": [
