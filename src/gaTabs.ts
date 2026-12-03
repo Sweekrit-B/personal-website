@@ -1,6 +1,6 @@
 // Demo only: the General Atomics card's model tabs, one per surrogate tested, each its whole pipeline (data → model → prediction),
-// plus a Results tab. Facts from general-atomics-fusion: scandb_tglf_prediction_training.ipynb (ridge, random forest, XGBoost,
-// MLP on the 5,000-run scan; Tables 1 and 3) and d3d_surrogate.ipynb (TGLFNN, minimal and linear quantile ensembles; Table 1).
+// plus a Results tab. Facts from dsc180a-project-1/notebooks/sbhatnagar: task2/01_scandb_prediction_training.ipynb (ridge, random forest, XGBoost,
+// MLP on the 5,000-run scan; Table 3) and task5/01_d3d_surrogate.ipynb (TGLFNN, minimal and linear quantile ensembles; Table 1).
 import { renderRoverTabs, type Tab } from './roverTabs'
 import { H, box, cyl, arrow, key, HEAD, gaModelsFigure } from './diagrams'
 
@@ -53,9 +53,9 @@ const mlpFigure = () => pointFigure([
   { n: 7, label: 'scaled inputs', cls: 'src' },
   { n: 8, label: 'ReLU · dropout', cls: 'model' },
   { n: 8, label: 'ReLU · dropout', cls: 'model' },
-  { n: 8, label: '3rd (if tuned)', cls: 'model', faint: true },
+  { n: 8, label: 'ReLU · dropout', cls: 'model' },
   { n: 3, label: 'linear', cls: 'out', gap: 22 },
-], 'MLP point model: 5,000 scan runs; scaled inputs pass through two or three fully connected ReLU layers of 32, 64 or 128 units with dropout, then a linear layer to the three fluxes.')
+], 'MLP point model: 5,000 scan runs; scaled inputs pass through three fully connected ReLU layers with dropout, then a linear layer to the three fluxes.')
 
 // Quantile ensembles: DIII-D runs → five seeded networks → averaged quantiles → median ± 90%.
 function quantileFigure(hidden: Layer[], label: string) {
@@ -111,7 +111,7 @@ function boostFigure() {
 }
 
 // Results: R² per model, as two panels because the two groups were tested on different data (one axis each, 0 to 1).
-type Bar = { name: string; r2: number; lo?: number; hi?: number; note?: string; chosen?: boolean }
+type Bar = { name: string; r2: number; lo?: number; hi?: number; chosen?: boolean }
 // Both panels share one layout: same bar width, row height and axis baseline (sized for the longer panel), a note under each.
 const P = { top: 54, row: 34, rows: 4, bar: 16, labelW: 108, W: 290 }
 const axisY = P.top + P.rows * P.row
@@ -121,10 +121,10 @@ function barPanel(x: number, title: string, bars: Bar[], note: string) {
     `<text class="t-muted" x="${sx(v)}" y="${axisY + 18}" text-anchor="middle">${v}</text>`).join('')
   const rows = bars.map((b, i) => {
     const y = P.top + i * P.row, mid = y + P.bar / 2
-    const tip = `${b.name}: R² ${b.r2.toFixed(2)}${b.lo !== undefined ? ` (fluxes ${b.lo.toFixed(2)}–${b.hi!.toFixed(2)})` : ''}${b.note ? `, ${b.note}` : ''}`
+    const tip = `${b.name}: R² ${b.r2.toFixed(2)}${b.lo !== undefined ? ` (fluxes ${b.lo.toFixed(2)}–${b.hi!.toFixed(2)})` : ''}`
     const whisker = b.lo !== undefined ? `<path class="bar-whisker" d="M${sx(b.lo)} ${mid}H${sx(b.hi!)}M${sx(b.lo)} ${mid - 5}V${mid + 5}M${sx(b.hi!)} ${mid - 5}V${mid + 5}"/>` : ''
     return `<g><title>${tip}</title>` +
-      `<text class="t-muted" x="${LX - 12}" y="${mid + 4}" text-anchor="end">${b.name}${b.note ? '*' : ''}</text>` +
+      `<text class="t-muted" x="${LX - 12}" y="${mid + 4}" text-anchor="end">${b.name}</text>` +
       `<rect class="bar${b.chosen ? ' chosen' : ''}" x="${LX}" y="${y}" width="${b.r2 * P.W}" height="${P.bar}" rx="2"/>` + whisker +
       `<text class="t-box" x="${sx(b.hi ?? b.r2) + 10}" y="${mid + 4}">${b.r2.toFixed(2)}</text>` +
       `<rect x="${x}" y="${y - 9}" width="440" height="${P.row}" fill="transparent"/></g>`
@@ -133,10 +133,10 @@ function barPanel(x: number, title: string, bars: Bar[], note: string) {
     `<text class="t-muted" x="${x}" y="${axisY + 46}">${note}</text>`
 }
 function resultsFigure() {
-  return svg(axisY + 58, 'Test R² by model, higher is better. On the 5,000-run scan: MLP 0.89, XGBoost 0.85, random forest 0.69, and ridge 0.50 on the validation set. On the DIII-D runs, mean over the three fluxes: TGLFNN 0.86 (0.79 to 0.94), minimal 0.80 (0.70 to 0.91), linear 0.47 (0.42 to 0.54).',
+  return svg(axisY + 58, 'Test R² by model, higher is better. On the 5,000-run scan: MLP 0.96, XGBoost 0.88, random forest 0.74 and ridge 0.68. On the DIII-D runs, mean over the three fluxes: TGLFNN 0.86 (0.79 to 0.94), minimal 0.80 (0.70 to 0.91), linear 0.47 (0.42 to 0.54).',
     barPanel(20, '5,000-RUN SCAN · TEST R²', [
-      { name: 'MLP', r2: 0.888, chosen: true }, { name: 'XGBoost', r2: 0.850 }, { name: 'Random forest', r2: 0.688 }, { name: 'Ridge', r2: 0.498, note: 'validation set' },
-    ], '* validation set (no test score)') +
+      { name: 'MLP', r2: 0.957, chosen: true }, { name: 'XGBoost', r2: 0.881 }, { name: 'Random forest', r2: 0.742 }, { name: 'Ridge', r2: 0.676 },
+    ], 'each model on its better target set (raw or log)') +
     barPanel(540, 'DIII-D RUNS · TEST R², MEAN OF 3 FLUXES', [
       { name: 'TGLFNN', r2: 0.860, lo: 0.788, hi: 0.940, chosen: true }, { name: 'Minimal', r2: 0.795, lo: 0.698, hi: 0.905 }, { name: 'Linear', r2: 0.467, lo: 0.415, hi: 0.540 },
     ], 'whiskers: range across the three fluxes')) +
