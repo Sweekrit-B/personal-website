@@ -248,7 +248,7 @@
   .f-body .proj .f-diagram { margin-top: var(--s4); }
   .f-body .figure-frame { height: 900px; margin-top: var(--s5); background: transparent; }
 </style>
-  <script type="module" crossorigin src="/personal-website/assets/main-TbO6NI7F.js"></script>
+  <script type="module" crossorigin src="/personal-website/assets/main-BDkItD78.js"></script>
   <link rel="stylesheet" crossorigin href="/personal-website/assets/main-DuYcHjq2.css">
 </head>
 <body>
@@ -557,19 +557,22 @@ const EXP_PROJECTS = {
       "name": "TGLF surrogate with uncertainty",
       "tabs": "ga",
       "points": [
-        "Built PyTorch models that stand in for a slow fusion-plasma turbulence simulator (TGLF)",
-        "Compared 7 models, from a ridge baseline to quantile neural-net ensembles",
-        "Five-network quantile ensemble predicts heat and particle flux with 90% intervals",
-        "Predicts 10,000 cases in 0.23 s, versus seconds per case for the simulator"
+        "UC San Diego capstone: a team of 4, mentored by General Atomics and San Diego Supercomputer Center scientists",
+        "Built PyTorch models that stand in for TGLF, a fusion-plasma turbulence simulator",
+        "Compared 7 models; the best point model reached R² 0.96 on held-out simulations",
+        "Built a five-network ensemble that predicts heat and particle flux with 90% intervals",
+        "Predicts 10,000 cases in 0.08 s; one TGLF run takes 30–35 s on a CPU core"
       ]
     },
     {
-      "name": "DIII-D database",
+      "name": "Transfer to a second DIII-D plasma",
       "diagram": "gaDiiid",
       "points": [
-        "Validated TGLF on DIII-D shot #128913 at 13 radii with exact agreement",
-        "Traced a failure on a held-out profile (negative R²) to out-of-range inputs",
-        "Retrained on a new 8,000-case HPC database: R² rose to 0.58–0.69 on every flux"
+        "Models trained on one DIII-D plasma failed on a second one (negative R²)",
+        "Traced the failure to density gradients outside the training range at 9 of 13 radii",
+        "Generated 8,000 wider-range simulations on an HPC cluster, adding magnetic geometry inputs",
+        "Retraining raised R² to 0.58–0.69 on all three fluxes, tested on 13 radii",
+        "Next: correct TGLF toward about 300 high-fidelity CGYRO simulations"
       ]
     }
   ],

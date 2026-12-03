@@ -26,12 +26,12 @@
       "end": "Present",
       "endDate": null,
       "bullets": [
-        "Building PyTorch surrogate models for the TGLF plasma-turbulence code: five-seed quantile-regression ensembles that predict ion heat, electron heat and particle fluxes with 90% prediction intervals.",
-        "Diagnosed a surrogate failure on an unseen DIII-D profile (negative R² on every flux) as out-of-range inputs, then designed and ran an 8,000-case TGLF database on an HPC cluster with wider input ranges.",
+        "Building PyTorch surrogate models for the TGLF plasma-turbulence code: five-network quantile-regression ensembles that predict ion heat, electron heat and particle fluxes with 90% prediction intervals.",
+        "Diagnosed a surrogate failure on a second DIII-D plasma (negative R² on every flux) as out-of-range inputs, then designed and ran an 8,000-case TGLF database on an HPC cluster with wider input ranges.",
         "Retraining on that database lifted R² on the failing profile from −0.99 to 0.60 (ion heat), −1.75 to 0.69 (electron heat) and −1.41 to 0.58 (particle flux), with 92–100% interval coverage.",
         "Validated TGLF against DIII-D shot #128913 at 13 radii with exact agreement, and generated a 1,000-case database with zero failed runs.",
-        "Propagated input uncertainty on a real DIII-D plasma: 10,000 cases predicted in 0.23 s (about 23 µs each) versus seconds per case for TGLF, validated against 300 TGLF runs.",
-        "Compared random forest, XGBoost and neural-network surrogates on 5,000 TGLF runs with a leakage-safe 70/15/15 pipeline, grid search and 5-fold cross-validation."
+        "Propagated input uncertainty on a real DIII-D plasma: 10,000 cases predicted in 0.08 s, where one TGLF run takes 30–35 s on a CPU core; compared with 300 TGLF runs.",
+        "Compared random forest, XGBoost and neural-network surrogates on 5,000 TGLF runs with a leakage-safe 70/15/15 pipeline, grid search and 5-fold cross-validation; the best reached test R² 0.957."
       ],
       "domains": [
         "Data Science",
