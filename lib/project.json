@@ -1,6 +1,7 @@
 [
   {
     "title": "Mars Rover Team",
+    "group": "Long-Term Projects",
     "year": "2023–2026",
     "isRover": true,
     "domains": [
@@ -58,6 +59,7 @@
   },
   {
     "title": "Fruit Fly Connectome RNN",
+    "group": "Long-Term Projects",
     "points": [
       "PyTorch RNN with weights initialized from the fruit fly connectome (neuPrint)",
       "Models the T4/T5 circuit that detects motion direction",
@@ -101,6 +103,7 @@
   },
   {
     "title": "ML From Scratch (C++)",
+    "group": "Long-Term Projects",
     "tabs": "ml",
     "year": "Fall 2026",
     "bullets": [
@@ -128,7 +131,69 @@
     ]
   },
   {
+    "title": "TCG Application Portal",
+    "group": "Long-Term Projects",
+    "year": "Fall 2026",
+    "lead": "Triton Consulting Group's recruitment portal, built by a team: students apply, and the board runs every round through to the final decision.",
+    "domains": [
+      "Full Stack"
+    ],
+    "sections": [
+      {
+        "name": "How it works",
+        "diagram": "tcgFlow",
+        "points": [
+          "Students sign in with Google and submit answers, a resume and a transcript",
+          "The board reads applications, leaves comments and picks who goes to Case Night",
+          "Applicants are placed in groups and rooms, then graded Pass or Fail",
+          "The board makes the final call, which updates every status at once and locks the grades",
+          "Applicants who pass get a final interview, run the same way"
+        ]
+      },
+      {
+        "name": "Architecture",
+        "diagram": "tcgArch",
+        "points": [
+          "A React site on Vercel calls an Express API on Railway",
+          "MongoDB Atlas holds applications, groups, rooms and grades; S3 holds uploaded files",
+          "Firebase handles Google sign-in; the API verifies each sign-in and checks the person's role"
+        ]
+      },
+      {
+        "name": "My contributions",
+        "diagram": "tcg",
+        "points": [
+          "Built the case night group builder: groups of 3–4 by track and availability, keeping years together",
+          "Added a board to preview groups, then move people by click or drag",
+          "Made each build back up the old groups and replace them in one transaction",
+          "Put admin, comment and file routes behind verified Firebase sign-in"
+        ]
+      }
+    ],
+    "skills": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "AWS S3",
+      "Firebase Auth",
+      "JavaScript",
+      "Jest"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/triton-consulting-group/tcg-application-portal"
+      },
+      {
+        "label": "My commits",
+        "href": "https://github.com/triton-consulting-group/tcg-application-portal/commits?author=Sweekrit-B"
+      }
+    ]
+  },
+  {
     "title": "LLM Fine-Tuning Efficiency",
+    "group": "Quick Projects",
     "year": "Fall 2026",
     "lead": "Team of 4 (CSE 151B): lowest perplexity from 20 minutes of fine-tuning on a T4.",
     "points": [
@@ -156,6 +221,7 @@
   },
   {
     "title": "Climate Projections",
+    "group": "Long-Term Projects",
     "points": [
       "D3.js map and 3D globe of historical and projected tropical storm tracks",
       "Compares storm behavior across CMIP6 climate scenarios",
@@ -194,6 +260,7 @@
   },
   {
     "title": "Hantavirus Modeling",
+    "group": "Long-Term Projects",
     "points": [
       "Joined 10K synthetic patient records with epidemiology, climate and World Bank data",
       "A logistic-regression baseline without the added data caught only 18% of deaths",
@@ -234,6 +301,7 @@
   },
   {
     "title": "Hotel Booking Analysis",
+    "group": "Quick Projects",
     "points": [
       "Logistic regression on cancellations, controlling for lead time",
       "Non-refundable deposits: 287× the odds of cancelling (refundable: 0.57×)",
@@ -260,6 +328,7 @@
   },
   {
     "title": "Power Outage Prediction",
+    "group": "Long-Term Projects",
     "diagram": "power",
     "points": [
       "Decision tree and random forest on 1,534 outages with 10+ climate/geo features",
@@ -296,6 +365,7 @@
   },
   {
     "title": "Aletheia",
+    "group": "Quick Projects",
     "diagram": "aletheia",
     "points": [
       "Medical-aid and pill-tracking agentic AI app, built at CalHacks AI 2025",
@@ -324,6 +394,7 @@
   },
   {
     "title": "TallyUp",
+    "group": "Quick Projects",
     "diagram": "tally",
     "points": [
       "Club finance app with nested groups, built at LA Hacks 2025",
@@ -354,6 +425,7 @@
   },
   {
     "title": "ML Paper Recommender",
+    "group": "Quick Projects",
     "diagram": "paper",
     "points": [
       "Search for arXiv papers by abstract",
@@ -383,6 +455,7 @@
   },
   {
     "title": "Airline Satisfaction",
+    "group": "Quick Projects",
     "diagram": "airline",
     "points": [
       "EDA and visualizations of multidimensional customer data (Seaborn, Matplotlib)",
@@ -414,6 +487,7 @@
   },
   {
     "title": "To Do List App",
+    "group": "Quick Projects",
     "diagram": "todo",
     "points": [
       "MERN to-do app, built with Triton Software Engineering",
@@ -444,6 +518,7 @@
   },
   {
     "title": "Bioinformatics Algos",
+    "group": "Quick Projects",
     "diagram": "bio",
     "points": [
       "Built with UC San Diego School of Medicine",
@@ -474,6 +549,7 @@
   },
   {
     "title": "Calendar App",
+    "group": "Quick Projects",
     "diagram": "calendar",
     "points": [
       "Android calendar app built on Google Calendar data",
@@ -499,6 +575,7 @@
   },
   {
     "title": "Epidemics.io",
+    "group": "Long-Term Projects",
     "preview": {
       "video": "project-images/epidemics-io/preview.mp4",
       "poster": "project-images/epidemics-io/poster.jpg"
@@ -530,6 +607,127 @@
       {
         "label": "GitHub",
         "href": "https://github.com/Sweekrit-B/epidemicsio"
+      }
+    ]
+  },
+  {
+    "title": "Scientific Schematics",
+    "group": "Tools",
+    "kind": "Claude Code plugin",
+    "year": "Fall 2026",
+    "points": [
+      "Turns a description, sketch or codebase into a vector diagram for a paper, README or slides",
+      "Claude draws in TikZ, scores each render against a rubric and refines it",
+      "Covers ML pipelines, model architectures, system diagrams and flowcharts"
+    ],
+    "install": "claude plugin marketplace add sweekrit-b/scientific-schematics\nclaude plugin install scientific-schematics@scientific-schematics",
+    "domains": [
+      "AI / LLM"
+    ],
+    "skills": [
+      "TikZ",
+      "LaTeX",
+      "Python"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Sweekrit-B/scientific-schematics"
+      }
+    ],
+    "images": [
+      {
+        "src": "project-images/scientific-schematics/ml_pipeline.png",
+        "caption": "ML pipeline template"
+      }
+    ]
+  },
+  {
+    "title": "Resume Tailor",
+    "group": "Tools",
+    "kind": "Claude Code plugin",
+    "year": "Fall 2026",
+    "points": [
+      "Builds a one-page LaTeX resume and a short cover letter for each job posting",
+      "Uses only facts from your own experience list",
+      "Checks page count, wrapped bullets and margins on the finished PDF"
+    ],
+    "install": "claude plugin marketplace add sweekrit-b/resume-tailor\nclaude plugin install resume-tailor@resume-tailor",
+    "domains": [
+      "AI / LLM"
+    ],
+    "skills": [
+      "LaTeX",
+      "Python"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Sweekrit-B/resume-tailor"
+      }
+    ],
+    "images": [
+      {
+        "src": "project-images/resume-tailor/alex_rivera_resume.png",
+        "caption": "Example resume (fictional person)"
+      },
+      {
+        "src": "project-images/resume-tailor/alex_rivera_cover_letter.png",
+        "caption": "Example cover letter (fictional person)"
+      }
+    ]
+  },
+  {
+    "title": "Scientific Writing",
+    "group": "Tools",
+    "kind": "Claude Code plugin",
+    "year": "Fall 2026",
+    "points": [
+      "Drafts, audits and revises research reports and proposals",
+      "Audits a document against 23 rules and edits only after you agree",
+      "Instructed never to change a number or add a claim"
+    ],
+    "install": "claude plugin marketplace add sweekrit-b/scientific-writing\nclaude plugin install scientific-writing@scientific-writing",
+    "domains": [
+      "AI / LLM"
+    ],
+    "skills": [
+      "Technical Writing"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Sweekrit-B/scientific-writing"
+      }
+    ]
+  },
+  {
+    "title": "Media Tools",
+    "group": "Tools",
+    "kind": "Linux utility",
+    "year": "Fall 2026",
+    "points": [
+      "Local image, PDF, video and audio tools; no files are uploaded",
+      "AI upscaling, format conversion, background removal, PDF editing and transcription",
+      "Works as a desktop app, command-line tools or right-click actions in GNOME Files",
+      "Mostly written by Claude; I chose the features, reviewed results and tested it"
+    ],
+    "install": "git clone https://github.com/Sweekrit-B/media-tools.git\ncd media-tools\n./install.sh",
+    "domains": [
+      "Full Stack"
+    ],
+    "skills": [
+      "Python",
+      "Real-ESRGAN",
+      "FFmpeg",
+      "PyMuPDF",
+      "faster-whisper",
+      "GTK"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Sweekrit-B/media-tools"
       }
     ]
   }
