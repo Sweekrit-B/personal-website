@@ -149,6 +149,42 @@
   .stat li b { font-weight: 400; color: var(--text); font-variant-numeric: tabular-nums; }
   .stat[data-on] [data-i]:not(.on) { opacity: 0.25; }
   .stat path.on { transform: scale(1.06); }
+  /* Record: spin speed, grooves and shine follow Thomas Park's Needledrop (thomaspark.co/?p=13148). */
+  .vinyl { position: relative; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .vinyl .disc { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: repeating-radial-gradient(#141416, #2b2b30 2px, #141416 3px); animation: vinyl 1.8s linear infinite paused; }
+  .vinyl img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+  .vinyl::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: conic-gradient(transparent 20deg, rgb(255 255 255 / .16) 45deg, transparent 70deg 200deg, rgb(255 255 255 / .12) 225deg, transparent 250deg); }
+  .vinyl svg { position: absolute; inset: 29px; width: 18px; height: 18px; padding: 4px; border-radius: 50%; background: rgb(0 0 0 / .65); fill: #fff; }
+  .vinyl .pause, .playing .vinyl .play { opacity: 0; }
+  .playing .vinyl:is(:hover, :focus-visible) .pause { opacity: 1; }
+  .playing .disc { animation-play-state: running; }
+  @keyframes vinyl { to { transform: rotate(1turn); } }
+  .albums li { display: block; }
+  .albums li button { width: 100%; display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: var(--s2); padding: 3px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .albums li button:is(:hover, [aria-current=true]) { color: var(--text); }
+  .albums h3 { display: flex; justify-content: space-between; align-items: center; }
+  .mute { display: grid; place-items: center; width: 24px; height: 24px; margin: -4px 0; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: pointer; }
+  .mute:hover { color: var(--text); }
+  .mute svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .mute[aria-pressed=true] .waves, .mute[aria-pressed=false] .cross { display: none; }
+  .albums { min-width: 0; }
+  .now { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s3); align-items: center; margin-top: var(--s4); padding: var(--s2); border-radius: 10px; background: #1b1b1f; color: #fff; font: var(--type-meta); }
+  .now .tint { position: absolute; inset: -30px; z-index: -1; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(18px) saturate(1.4) brightness(.4); }
+  .now .cover { width: 64px; height: 64px; border-radius: 6px; }
+  .now p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .now a { color: inherit; text-decoration: none; }
+  .now a:hover { text-decoration: underline; }
+  .now .scroll { overflow: clip; }
+  .now .scroll a { display: inline-block; animation: title var(--t) linear infinite alternate paused; }
+  .playing .now .scroll:not(:hover) a { animation-play-state: running; }
+  @keyframes title { 0%, 15% { transform: none; } 85%, 100% { transform: translateX(var(--x)); } }
+  .now .artist { color: rgb(255 255 255 / .75); }
+  .now .ctl { display: flex; align-items: center; gap: 2px; margin: 2px 0 0 -6px; }
+  .now button { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .now button:hover { background: rgb(255 255 255 / .18); }
+  .now svg { width: 12px; height: 12px; fill: currentColor; grid-area: 1 / 1; }
+  .albums:not(.playing) .now .pause, .playing .now .play { display: none; }
+  .now .bar { flex: 1; height: 3px; margin: 0 var(--s1) 0 var(--s2); border-radius: 2px; background: linear-gradient(#fff 0 0) 0 / var(--p, 0%) 100% no-repeat rgb(255 255 255 / .28); }
   #burst { position: absolute; left: -60px; top: -60px; width: calc(100% + 120px); height: calc(100% + 120px); pointer-events: none; image-rendering: pixelated; z-index: 3; }
 
 
@@ -249,7 +285,7 @@
   .f-body .proj .f-diagram { margin-top: var(--s4); }
   .f-body .figure-frame { height: 900px; margin-top: var(--s5); background: transparent; }
 </style>
-  <script type="module" crossorigin src="/personal-website/assets/main-CCQ0Rhbr.js"></script>
+  <script type="module" crossorigin src="/personal-website/assets/main-6Q2w2NTK.js"></script>
   <link rel="stylesheet" crossorigin href="/personal-website/assets/main-DuYcHjq2.css">
 </head>
 <body>
@@ -762,10 +798,87 @@ function donut(title, segs) {
   const legend = segs.map((x, i) => `<li data-i="${i}" title="${esc(x.names.join(', '))}"><i style="background:${x.color}"></i>${esc(x.label)}<b>${x.names.length}</b></li>`).join('')
   return `<section class="stat"><h3 class="label">${title}</h3><div class="stat-b"><svg viewBox="0 0 100 100" role="img" aria-label="${title}: ${segs.map((x) => `${esc(x.label)} ${x.names.length}`).join(', ')}">${arcs}</svg><ul>${legend}</ul></div></section>`
 }
+const ALBUMS = [
+  ['OCTANE', 'Don Toliver', 1873328276, 'ab67616d00001e0225c28f3c9fbdbab1a88dd619'],
+  ['you seem pretty sad for a girl so in love', 'Olivia Rodrigo', 6779097512, 'ab67616d00001e025cf234eeb7a2edf44bf64a46'],
+  ['The Great Divide', 'Noah Kahan', 1872241079, 'ab67616d00001e02d879855b819250d3d00a1a38'],
+  ['Across the Spider-Verse', 'Metro Boomin', 1690685331, 'ab67616d00001e026ed9aef791159496b286179f'],
+  ['Grand Theft Auto VI', 'Various artists', 6812476961, 'ab67616d00001e02a4bc09332c8bf159dc4937cb'],
+].map(([title, artist, id, art]) => ({ title, artist, id, art: `https://i.scdn.co/image/${art}` }))
+const albumPlayer = () => `<section class="stat albums"><h3 class="label">Top albums<button class="mute" type="button" aria-label="Mute" aria-pressed="false" title="Mute"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path class="waves" d="M10.5 6a3 3 0 0 1 0 4M12.5 4a6 6 0 0 1 0 8"/><path class="cross" d="M11 6l4 4M15 6l-4 4"/></svg></button></h3><div class="stat-b">
+  <button class="vinyl" type="button"><span class="disc"><img alt="" width="54" height="54"></span><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+  <ul>${ALBUMS.map((a, i) => `<li><button type="button" data-album="${i}" title="${esc(a.title)}, ${esc(a.artist)}"><span>${i + 1}</span><span>${esc(a.title)}</span></button></li>`).join('')}</ul></div>
+  <div class="now"><img class="tint" alt=""><img class="cover" alt="" width="64" height="64"><div><p class="song"></p><p class="artist"></p><div class="ctl">
+    <button type="button" data-step="-1" aria-label="Previous song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h2v10H1zM11 1v10L4 6z"/></svg></button>
+    <button type="button" class="toggle"><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z"/></svg><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+    <button type="button" data-step="1" aria-label="Next song"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 1h2v10H9zM1 1l7 5-7 5z"/></svg></button>
+    <span class="bar"></span></div></div></div></section>`
+// Plays Apple's 30-second previews. Nothing is fetched or played until a visitor clicks.
+function wireAlbums(el) {
+  const disc = el.querySelector('.vinyl'), song = el.querySelector('.song'), artist = el.querySelector('.artist'), bar = el.querySelector('.bar'), mute = el.querySelector('.mute')
+  const toggles = [disc, el.querySelector('.toggle')]
+  const audio = new Audio()
+  let cur = 0, on = false, loaded = -1, tracks = [], n = 0
+  const paint = () => {
+    el.classList.toggle('playing', on)
+    toggles.forEach((b) => b.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${ALBUMS[cur].title}`))
+    el.querySelectorAll('img').forEach((m) => { m.src = ALBUMS[cur].art })
+    el.querySelectorAll('[data-album]').forEach((b, j) => b.setAttribute('aria-current', j === cur))
+  }
+  const title = () => { song.classList.remove('scroll'); song.textContent = ALBUMS[cur].title; artist.textContent = ALBUMS[cur].artist; bar.style.setProperty('--p', '0%') } // until a song is loaded
+  const fail = () => { on = false; loaded = -1; song.textContent = 'Preview unavailable'; paint() }
+  const start = () => audio.play().catch((e) => { if (e.name !== 'AbortError') fail() }) // AbortError: paused or switched while loading
+  const cue = (i) => {
+    n = (i + tracks.length) % tracks.length
+    const t = tracks[n]
+    audio.src = t.previewUrl
+    song.innerHTML = `<a href="${esc(t.trackViewUrl)}" target="_blank" rel="noopener" title="${esc(t.trackName)} on Apple Music">${esc(t.trackName)}</a>`
+    artist.textContent = t.artistName
+    // A title too long for the card scrolls to its end and back.
+    song.classList.remove('scroll')
+    const over = song.scrollWidth - song.clientWidth
+    song.style.setProperty('--x', `${-over}px`)
+    song.style.setProperty('--t', `${2 + over / 25}s`)
+    song.classList.toggle('scroll', over > 0 && !reduced)
+    if (on) start()
+  }
+  const play = async () => {
+    on = true
+    paint()
+    if (loaded === cur) return audio.src && start() // no src yet: still loading, and cue() will start it
+    const want = loaded = cur
+    audio.removeAttribute('src')
+    audio.load()
+    title()
+    try {
+      const { results } = await (await fetch(`https://itunes.apple.com/lookup?id=${ALBUMS[want].id}&entity=song`)).json()
+      if (want !== cur) return
+      tracks = results.filter((r) => r.previewUrl)
+      if (tracks.length) cue(0); else fail()
+    } catch { if (want === cur) fail() }
+  }
+  audio.addEventListener('ended', () => cue(n + 1))
+  audio.addEventListener('timeupdate', () => bar.style.setProperty('--p', `${(audio.currentTime / audio.duration) * 100 || 0}%`))
+  toggles.forEach((b) => b.addEventListener('click', () => { if (on) { on = false; audio.pause(); paint() } else play() }))
+  el.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    if (loaded !== cur || !audio.src) return play() // no song loaded yet
+    on = true
+    paint()
+    cue(n + +b.dataset.step)
+  }))
+  mute.addEventListener('click', () => { audio.muted = !audio.muted; mute.setAttribute('aria-pressed', audio.muted) })
+  el.querySelector('ul').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-album]')
+    if (b) { cur = +b.dataset.album; play() }
+  })
+  title()
+  paint()
+}
 function renderStats(items) {
   const host = document.getElementById('stats')
   host.innerHTML = donut('Fields', tally(items, (it) => it.domains || [], DOMAIN)) +
-    donut('Languages', tally(items, (it) => (it.skills || []).filter((s) => LANGS.includes(s)), LANG))
+    donut('Languages', tally(items, (it) => (it.skills || []).filter((s) => LANGS.includes(s)), LANG)) + albumPlayer()
+  wireAlbums(host.querySelector('.albums'))
   // Hovering a slice or its legend entry fades the rest of that chart.
   host.addEventListener('pointerover', (e) => {
     const s = e.target.closest('.stat'), t = e.target.closest('[data-i]')
