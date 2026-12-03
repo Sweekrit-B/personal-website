@@ -4,6 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sweekrit Bhatnagar</title>
+<meta name="description" content="ML research and backend engineering. Projects, experience, publications and tools by Sweekrit Bhatnagar, a data science student at UC San Diego." />
+<link rel="canonical" href="https://sweekrit-b.github.io/personal-website/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Sweekrit Bhatnagar" />
+<meta property="og:description" content="ML research and backend engineering. Projects, experience, publications and tools by Sweekrit Bhatnagar, a data science student at UC San Diego." />
+<meta property="og:url" content="https://sweekrit-b.github.io/personal-website/" />
+<meta property="og:image" content="https://sweekrit-b.github.io/personal-website/preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sweekrit Bhatnagar: ML research and backend engineering" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="/personal-website/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -173,7 +184,7 @@
     .board { grid-template-columns: 270px minmax(0, 1fr); }
   }
   @media (max-width: 720px) {
-    .page { width: auto; }
+    .page { width: auto; overflow-x: clip; } /* the card's burst canvas is wider than a phone */
     .page { padding: var(--s5) var(--s4) var(--s7); gap: var(--s6); }
     .board { grid-template-columns: 1fr; gap: var(--s7); }
     .card-col { grid-row: auto; padding-top: 0; }
@@ -237,7 +248,7 @@
   .f-body .proj .f-diagram { margin-top: var(--s4); }
   .f-body .figure-frame { height: 900px; margin-top: var(--s5); background: transparent; }
 </style>
-  <script type="module" crossorigin src="/personal-website/assets/main-BtkZNdbM.js"></script>
+  <script type="module" crossorigin src="/personal-website/assets/main-DQVS-zpL.js"></script>
   <link rel="stylesheet" crossorigin href="/personal-website/assets/main-DuYcHjq2.css">
 </head>
 <body>
@@ -247,6 +258,7 @@
       <div>
         <h1>Sweekrit Bhatnagar</h1>
         <p class="tagline" id="tagline">Data science, ML and robotics at UC San Diego.</p>
+        <p class="tagline">ML research and backend engineering. <a class="uni" href="sweekrit-bhatnagar-resume.pdf" target="_blank" rel="noreferrer" data-pdf="sweekrit-bhatnagar-resume.pdf" data-page="1" data-title="Resume" data-meta="December 2026" data-domain="Data Science|Machine Learning|Full Stack">Resume</a></p>
       </div>
     </header>
 
@@ -293,6 +305,7 @@
         </div>
         <h2 class="sec" id="hLinks">Links</h2>
         <div class="list">
+          <a class="row" style="--c:#5b9cf0" href="sweekrit-bhatnagar-resume.pdf" target="_blank" rel="noreferrer" data-pdf="sweekrit-bhatnagar-resume.pdf" data-page="1" data-title="Resume" data-meta="December 2026" data-domain="Data Science|Machine Learning|Full Stack"><span class="ic"><i></i></span><span><span class="t">Resume</span></span><span class="go in" aria-hidden="true">→</span></a>
           <a class="row" style="--c:#e86fa6" href="https://github.com/Sweekrit-B/" target="_blank" rel="noreferrer"><span class="ic"><i></i></span><span><span class="t">GitHub</span></span><span class="go" aria-hidden="true">↗</span></a>
           <a class="row" style="--c:#7fd4d8" href="https://www.linkedin.com/in/sweekrit-bhatnagar/" target="_blank" rel="noreferrer"><span class="ic"><i></i></span><span><span class="t">LinkedIn</span></span><span class="go" aria-hidden="true">↗</span></a>
           <a class="row" style="--c:#f2c94c" href="mailto:sweekritbh@gmail.com"><span class="ic"><i></i></span><span><span class="t">Email</span></span><span class="go" aria-hidden="true">↗</span></a>
@@ -333,12 +346,23 @@ const stack = (skills) => (skills && skills.length ? `<ul class="skill-tags" ari
 /* ---------- Focused view ---------- */
 const dlg = document.getElementById('focus')
 const fBody = document.getElementById('fBody')
+// Every card has its own link: #mars-rover-team opens that card.
+const cards = new Map()
+const slug = (title) => title.toLowerCase().replace(/&\w+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+function openFromHash() {
+  const open = cards.get(location.hash.slice(1))
+  if (!open) return
+  dlg.close()
+  open()
+}
+addEventListener('hashchange', openFromHash)
 function openFocus({ title, meta, domains, body }) {
   document.getElementById('fTitle').innerHTML = title
   document.getElementById('fMeta').innerHTML = meta
   document.getElementById('fTags').innerHTML = pips(domains)
   fBody.innerHTML = body()
   dlg.showModal()
+  history.replaceState(null, '', `#${slug(title)}`)
   fBody.scrollTop = 0
   fBody.querySelectorAll('[data-rover]').forEach((el) => window.mountRover?.(el))
   fBody.querySelectorAll('[data-rover-tabs]').forEach((el) => window.renderRoverTabs?.(el, fBody.querySelector('[data-rover]')))
@@ -381,6 +405,7 @@ document.getElementById('fClose').onclick = () => dlg.close()
 if (!('closedBy' in HTMLDialogElement.prototype)) dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
 dlg.addEventListener('close', () => {
   if (dlg.open) return // the close event is queued; ignore it if another item was opened meanwhile
+  history.replaceState(null, '', location.pathname + location.search)
   fBody.querySelectorAll('[data-rover]').forEach((el) => el._dispose?.())
   fBody.replaceChildren()
 })
@@ -389,6 +414,7 @@ function addItem(list, html, focus) {
   const li = document.createElement('li')
   li.innerHTML = html
   li.firstElementChild.onclick = () => openFocus(focus)
+  cards.set(slug(focus.title), li.firstElementChild.onclick)
   list.appendChild(li)
 }
 
@@ -623,6 +649,8 @@ function openCourses() {
   })
 }
 
+cards.set('uc-san-diego', openCourses)
+
 /* ---------- Experiences ---------- */
 function renderExperience(resume) {
   const e = resume.education
@@ -701,6 +729,7 @@ function renderStats(items) {
 
 Promise.all([fetch('lib/resume.json').then((r) => r.json()), fetch('lib/project.json').then((r) => r.json())])
   .then(([resume, projects]) => { const jobs = renderExperience(resume); renderProjects(projects); renderStats([...projects.filter((p) => p.group !== 'Tools'), ...jobs]) })
+  .then(() => (document.readyState === 'complete' ? openFromHash() : addEventListener('load', openFromHash))) // cards need the modules below
   .catch((err) => { document.getElementById('projGroups').innerHTML = `<p class="label" style="padding:10px">Could not load data: ${esc(err.message)}</p>` })
 
 /* ---------- Background: contour lines of a slowly drifting height field ---------- */
@@ -913,6 +942,7 @@ const PDF_SUMMARY = {
   ]
 }
 // Publications open in the focused view with the browser's PDF viewer; without JS the row still links to the journal.
+document.querySelectorAll('a[data-pdf]').forEach((a) => cards.set(slug(esc(a.dataset.title)), () => a.click()))
 document.querySelectorAll('a[data-pdf]').forEach((a) => a.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return
   e.preventDefault()
