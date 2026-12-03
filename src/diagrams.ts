@@ -642,7 +642,70 @@ function llmftFigure() {
 ${key([['--after', 'training data'], ['--hv-purple', 'processing'], ['--before', 'model'], ['--hv-teal', 'result']])}`
 }
 
-const DIAGRAMS: Record<string, () => string> = { hanta: hantaFigure, hotel: hotelFigure, power: powerFigure, aletheia: aletheiaFigure, tally: tallyFigure, paper: paperFigure, airline: airlineFigure, todo: todoFigure, bio: bioFigure, calendar: calendarFigure, masld: masldFigure, promoter: promoterFigure, caiman: caimanFigure, telomere: telomereFigure, gaDiiid: gaDiiidFigure, llmft: llmftFigure }
+// TCG Application Portal: one recruiting cycle, then the app's architecture.
+// Facts from github.com/triton-consulting-group/tcg-application-portal (README.md, backend/server.js, models, services/roundFinalization.js).
+function tcgFlowFigure() {
+  const A = 16, W = 140, x = (i: number) => 10 + i * 168
+  const STEPS: [string, string, string][] = [['Apply', 'answers + files', 'src'], ['Review', 'board comments', 'step'], ['Case Night', 'groups + rooms', 'step'], ['Grade', 'Pass or Fail', 'step'], ['Final interview', 'one at a time', 'step'], ['Decision', 'accept or reject', 'out']]
+  return `<svg class="ml-fig hv" viewBox="0 0 1000 ${A + H + 12}" role="img" aria-label="One recruiting cycle: students apply, the board reviews applications, chosen applicants attend Case Night in groups, they are graded Pass or Fail, those who pass get a final interview, and the board accepts or rejects them.">
+  ${HEAD}
+  ${STEPS.map(([t, s, c], i) => box(x(i), A, W, t, s, c) + (i ? arrow(`M${x(i - 1) + W} ${A + H / 2} H${x(i) - 2}`) : '')).join('')}
+</svg>
+${key([['--after', 'applicant'], ['--hv-purple', 'board'], ['--hv-teal', 'result']])}`
+}
+
+function tcgArchFigure() {
+  const top = (i: number) => 48 + i * 76, mid = (i: number) => top(i) + H / 2, END = top(2) + H + 22
+  const SITE: [string, string][] = [['Application form', 'apply · view · edit'], ['Board dashboard', 'review · groups'], ['Rooms', 'schedule · grade']]
+  const API: [string, string][] = [['Applications', 'submit · status'], ['Case groups', 'build · edit'], ['Rounds', 'rooms · grades']]
+  return `<svg class="ml-fig hv" viewBox="0 0 1000 ${END + 84}" role="img" aria-label="Portal architecture. A React site on Vercel, with an application form, a board dashboard and room pages, calls an Express API on Railway that handles applications, case groups and rounds. The API stores data in MongoDB Atlas and uploaded files in AWS S3, and sends confirmation emails through Gmail. The site signs people in with Google through Firebase, and the API verifies each sign-in with Firebase.">
+  ${HEAD}
+  <text class="t-axis" x="20" y="18">REACT SITE · VERCEL</text>
+  <rect class="stage" x="20" y="26" width="194" height="${END - 26}" rx="4"/>
+  ${SITE.map(([t, s], i) => box(32, top(i), 170, t, s, 'src')).join('')}
+  ${arrow(`M214 ${mid(1)} H298`)}
+  <text class="t-muted" x="256" y="${mid(1) - 8}" text-anchor="middle">REST</text>
+  <text class="t-axis" x="300" y="18">EXPRESS API · RAILWAY</text>
+  <rect class="stage" x="300" y="26" width="194" height="${END - 26}" rx="4"/>
+  ${API.map(([t, s], i) => box(312, top(i), 170, t, s, 'step')).join('')}
+  ${[0, 1, 2].map((i) => arrow(`M494 ${mid(i)} H598`)).join('')}
+  <text class="t-axis" x="600" y="18">DATA + EMAIL</text>
+  ${cyl(600, top(0), 380, H, 'MongoDB Atlas · applications, groups, grades', 'data')}
+  ${cyl(600, top(1), 380, H, 'AWS S3 · resumes, transcripts, photos', 'data')}
+  ${box(600, top(2), 380, 'Gmail', 'confirmation emails', 'out')}
+  ${box(172, END + 28, 170, 'Firebase Auth', 'Google sign-in', 'model')}
+  ${arrow(`M117 ${END} V${END + 28 + H / 2} H170`)}
+  ${arrow(`M397 ${END} V${END + 28 + H / 2} H344`)}
+  <text class="t-muted" x="108" y="${END + 54}" text-anchor="end">sign in</text>
+  <text class="t-muted" x="406" y="${END + 54}">verify sign-in</text>
+</svg>
+${key([['--after', 'website'], ['--hv-purple', 'API'], ['--hv-green', 'storage'], ['--before', 'sign-in'], ['--hv-teal', 'email']])}`
+}
+
+// TCG Application Portal: how the case night group builder places applicants.
+// Facts from github.com/triton-consulting-group/tcg-application-portal (backend/services/caseGroupBuilder.js, caseGroupStore.js; PRs 67-69).
+function tcgFigure() {
+  const A = 24, B = 108, mid = A + H / 2
+  return `<svg class="ml-fig hv" viewBox="0 0 1000 ${B + H + 12}" role="img" aria-label="Case night group builder. Eligible applicants are read from the database. An exhaustive search picks how many people go in each time slot, a matching step places the least flexible people first, and groups of 3 to 4 are formed with students of the same year kept together. An admin previews and confirms the plan, then the old groups are backed up and replaced in one transaction. Afterwards admins can move people by hand on a board.">
+  ${HEAD}
+  ${cyl(20, A, 110, H, 'Applicants', 'src')}
+  ${arrow(`M130 ${mid} H158`)}
+  ${box(160, A, 145, 'Size slots', 'exhaustive search', 'step')}
+  ${arrow(`M305 ${mid} H333`)}
+  ${box(335, A, 155, 'Match people', 'least flexible first', 'step')}
+  ${arrow(`M490 ${mid} H518`)}
+  ${box(520, A, 145, 'Groups of 3–4', 'years together', 'step')}
+  ${arrow(`M665 ${mid} H693`)}
+  ${box(695, A, 115, 'Preview', 'admin confirms', 'out')}
+  ${arrow(`M810 ${mid} H838`)}
+  ${cyl(840, A, 140, H, 'Backup + replace', 'data')}
+  ${arrow(`M910 ${B} V${A + H + 2}`)}
+  ${box(840, B, 140, 'Board', 'click or drag', 'out')}
+</svg>
+${key([['--after', 'input'], ['--hv-purple', 'group builder'], ['--hv-teal', 'admin view'], ['--hv-green', 'saved groups']])}`
+}
+
+const DIAGRAMS: Record<string, () => string> = { hanta: hantaFigure, hotel: hotelFigure, power: powerFigure, aletheia: aletheiaFigure, tally: tallyFigure, paper: paperFigure, airline: airlineFigure, todo: todoFigure, bio: bioFigure, calendar: calendarFigure, masld: masldFigure, promoter: promoterFigure, caiman: caimanFigure, telomere: telomereFigure, gaDiiid: gaDiiidFigure, llmft: llmftFigure, tcg: tcgFigure, tcgFlow: tcgFlowFigure, tcgArch: tcgArchFigure }
 
 window.mountDiagram = (el) => {
   el.innerHTML = DIAGRAMS[el.dataset.diagram ?? '']?.() ?? ''

@@ -216,6 +216,9 @@
   .f-body .rv-dev .t-box { font: var(--type-title); font-size: calc(12px * var(--k, 1)); }
   .f-body .rv-fig .t-muted, .f-body .rv-fig .t-axis { font: var(--type-meta); font-size: calc(11px * var(--k, 1)); }
   .f-body .rover-status, .f-body .rover-sim { font: var(--type-label); letter-spacing: 0.08em; text-transform: uppercase; }
+  .f-body .rv-copy + .proj { margin-top: var(--s5); }
+  .f-body .install { margin: var(--s5) 0 0; padding: var(--s3); border: 1px solid var(--line-strong); overflow-x: auto; font: var(--type-meta); color: var(--text); }
+  .f-body .install code { font: inherit; }
   .f-body .body-links { gap: var(--s4); margin-top: var(--s4); }
   .f-body .body-links a { font: var(--type-title); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 0; padding: 0; }
   .f-body .body-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -255,9 +258,8 @@
         <div class="stats" id="stats"></div>
       </div>
 
-      <section class="col" aria-labelledby="hProj">
-        <h2 class="sec" id="hProj">Projects <span id="projCount"></span></h2>
-        <ul class="list" id="projList"></ul>
+      <section class="col" aria-labelledby="h-projGroups">
+        <div class="groups" id="projGroups"></div>
       </section>
 
       <section class="col" aria-labelledby="h-expGroups">
@@ -390,27 +392,38 @@ function addItem(list, html, focus) {
 }
 
 /* ---------- Projects ---------- */
-function renderProjects(items) {
-  const list = document.getElementById('projList')
-  document.getElementById('projCount').textContent = items.length
-  for (const p of items) {
-    addItem(list,
-      `<button class="row" type="button" style="${tint(p.domains)}"><span class="ic" aria-hidden="true"><i></i></span><span><span class="t">${esc(p.title)}</span><span class="d">${esc(p.year)}</span></span><span class="go in" aria-hidden="true">→</span></button>`,
-      {
-        title: esc(p.title),
-        meta: [esc(p.year), p.isRover ? 'Software engineer. Led the software sub-team for a year.' : ''].filter(Boolean).join(' · '),
-        domains: p.domains,
-        body: () => `
-          ${p.isRover ? '<div class="rover-3d" data-rover role="img" aria-label="3D model of the Mars rover from its URDF"></div>' : ''}
-          ${p.isRover ? '<div class="rv" data-rover-tabs></div>' : p.tabs === 'ml' ? '<div class="rv" data-ml-tabs></div>' : `${p.lead ? `<p class="rv-copy"><strong>${esc(p.lead)}</strong></p>` : ""}${p.points ? bullets(p.points) : `<p>${esc(p.description)}</p>`}`}
-          ${p.diagram ? `<figure class="rv-navpanel f-diagram" data-diagram="${esc(p.diagram)}"></figure>` : ''}
-          ${p.preview ? `<figure class="embed" data-live="${esc(p.preview.live)}" data-title="${esc(p.title)}"><video src="${esc(p.preview.video)}" poster="${esc(p.preview.poster)}" muted loop playsinline preload="metadata" aria-label="Screen recording of the ${esc(p.title)} site"></video>${p.preview.live ? '<button type="button" class="embed-launch">Launch interactive</button>' : ''}</figure>` : ''}
-          ${FIGURES[p.title] ? `<iframe class="figure-frame" data-fit src="${FIGURES[p.title]}" title="Interactive figure: ${esc(p.title)}"></iframe>` : ''}
-          ${!FIGURES[p.title] && p.images?.length ? `<div class="gallery">${p.images.map((im) => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy" />${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
-          ${stack(p.skills)}
-          ${p.links?.length || p.video ? `<div class="body-links">${(p.links || []).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noreferrer">${esc(l.label)} ↗</a>`).join('')}${p.video ? `<a href="${esc(p.video)}" target="_blank" rel="noreferrer">Video ↗</a>` : ''}</div>` : ''}`,
-      })
+// Column and heading for each `group` in project.json.
+const PROJ_GROUPS = [['projGroups', 'Long-Term Projects'], ['projGroups', 'Quick Projects'], ['contractGroups', 'Tools']]
+function addGroup(hostId, name, count) {
+  const host = document.getElementById(hostId)
+  host.insertAdjacentHTML('beforeend', `<h2 class="sec"${host.children.length ? '' : ` id="h-${hostId}"`}>${name} <span>${count}</span></h2><ul class="list"></ul>`)
+  return host.lastElementChild
+}
+function renderProjects(all) {
+  for (const [hostId, name] of PROJ_GROUPS) {
+    const items = all.filter((p) => p.group === name)
+    const list = addGroup(hostId, name, items.length)
+    for (const p of items) addProject(list, p)
   }
+}
+function addProject(list, p) {
+  addItem(list,
+    `<button class="row" type="button" style="${tint(p.domains)}"><span class="ic" aria-hidden="true"><i></i></span><span><span class="t">${esc(p.title)}</span><span class="d">${esc(p.kind || p.year)}</span></span><span class="go in" aria-hidden="true">→</span></button>`,
+    {
+      title: esc(p.title),
+      meta: [esc(p.kind), esc(p.year), p.isRover ? 'Software engineer. Led the software sub-team for a year.' : ''].filter(Boolean).join(' · '),
+      domains: p.domains,
+      body: () => `
+        ${p.isRover ? '<div class="rover-3d" data-rover role="img" aria-label="3D model of the Mars rover from its URDF"></div>' : ''}
+        ${p.isRover ? '<div class="rv" data-rover-tabs></div>' : p.tabs === 'ml' ? '<div class="rv" data-ml-tabs></div>' : `${p.lead ? `<p class="rv-copy"><strong>${esc(p.lead)}</strong></p>` : ""}${p.sections ? projects(p.sections) : p.points ? bullets(p.points) : `<p>${esc(p.description)}</p>`}`}
+        ${p.diagram ? `<figure class="rv-navpanel f-diagram" data-diagram="${esc(p.diagram)}"></figure>` : ''}
+        ${p.preview ? `<figure class="embed" data-live="${esc(p.preview.live)}" data-title="${esc(p.title)}"><video src="${esc(p.preview.video)}" poster="${esc(p.preview.poster)}" muted loop playsinline preload="metadata" aria-label="Screen recording of the ${esc(p.title)} site"></video>${p.preview.live ? '<button type="button" class="embed-launch">Launch interactive</button>' : ''}</figure>` : ''}
+        ${FIGURES[p.title] ? `<iframe class="figure-frame" data-fit src="${FIGURES[p.title]}" title="Interactive figure: ${esc(p.title)}"></iframe>` : ''}
+        ${!FIGURES[p.title] && p.images?.length ? `<div class="gallery">${p.images.map((im) => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy" />${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+        ${p.install ? `<pre class="install" tabindex="0" aria-label="Install commands"><code>${esc(p.install)}</code></pre>` : ''}
+        ${stack(p.skills)}
+        ${p.links?.length || p.video ? `<div class="body-links">${(p.links || []).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noreferrer">${esc(l.label)} ↗</a>`).join('')}${p.video ? `<a href="${esc(p.video)}" target="_blank" rel="noreferrer">Video ↗</a>` : ''}</div>` : ''}`,
+    })
 }
 
 /* Draft curation of resume.json: which entries show, in which group, under a one-line role.
@@ -621,11 +634,9 @@ function renderExperience(resume) {
   const find = (key) => jobs.find((j) => key === j.company || key === `${j.company}|${j.role}`)
   const shown = []
   EXP_GROUPS.forEach(([hostId, name, keys]) => {
-    const host = document.getElementById(hostId)
     const items = keys.map(find).filter(Boolean)
     shown.push(...items)
-    host.insertAdjacentHTML('beforeend', `<h2 class="sec"${host.children.length ? '' : ` id="h-${hostId}"`}>${name} <span>${items.length}</span></h2><ul class="list"></ul>`)
-    const list = host.lastElementChild
+    const list = addGroup(hostId, name, items.length)
     for (const j of items) {
       const f = (LOGOS[j.company] || [])[0] // 50×50 copies, drawn small
       const logo = f ? `<img src="company-logos/50/${f}" alt="" width="50" height="50"${f === 'ucsd.png' ? ' class="bare"' : ''} />` : `<b>${esc(j.company[0])}</b>`
@@ -688,8 +699,8 @@ function renderStats(items) {
 }
 
 Promise.all([fetch('lib/resume.json').then((r) => r.json()), fetch('lib/project.json').then((r) => r.json())])
-  .then(([resume, projects]) => { const jobs = renderExperience(resume); renderProjects(projects); renderStats([...projects, ...jobs]) })
-  .catch((err) => { document.getElementById('projList').innerHTML = `<li class="label" style="padding:10px">Could not load data: ${esc(err.message)}</li>` })
+  .then(([resume, projects]) => { const jobs = renderExperience(resume); renderProjects(projects); renderStats([...projects.filter((p) => p.group !== 'Tools'), ...jobs]) })
+  .catch((err) => { document.getElementById('projGroups').innerHTML = `<p class="label" style="padding:10px">Could not load data: ${esc(err.message)}</p>` })
 
 /* ---------- Background: contour lines of a slowly drifting height field ---------- */
 const bg = document.getElementById('bg')

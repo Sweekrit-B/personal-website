@@ -106,6 +106,7 @@
 .card-body p.stack { margin-top: 16px; font-size: 13px; color: var(--text-muted); }
 .gallery { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 .gallery figure { margin: 0; max-width: 320px; }
+.gallery figure:only-child { max-width: none; }
 .gallery img { width: 100%; display: block; border: 1px solid var(--line); background: #fff; }
 .gallery figcaption { margin-top: 6px; color: var(--text-subtle); font-size: 13px; }
 .body-links { display: flex; gap: 18px; margin-top: 18px; flex-wrap: wrap; }

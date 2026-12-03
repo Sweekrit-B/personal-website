@@ -4,7 +4,7 @@ A one-page portfolio: a board of projects, experience, publications and links be
 
 ## The page
 
-- **Board** — Projects, Industry Experiences, Research, Contract Projects, Publications, Presentations and Links, as columns of rows. Each row's title is colored by its fields (a gradient when it has several).
+- **Board** — Long-Term Projects, Quick Projects, Industry Experiences, Research, Contract Projects, Tools, Publications, Presentations and Links, as columns of rows. Each row's title is colored by its fields (a gradient when it has several).
 - **Cards** — clicking a row opens a focused card: one-line bullets, a pipeline or architecture diagram, and for some projects a live demo, video or tabs (the Mars Rover's 3D model and mission tabs, ML From Scratch, General Atomics' model tabs).
 - **Pokémon card** — a holo card with a sprite picker, and two small donuts under it: fields and languages across everything on the board.
 
