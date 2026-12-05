@@ -766,5 +766,50 @@
         "caption": "Sunset lamp screen"
       }
     ]
+  },
+  {
+    "title": "Sony Device Center",
+    "group": "Tools",
+    "kind": "Linux fork",
+    "year": "Fall 2026",
+    "points": [
+      "Linux fork of marconvcm/sony-device-center for Sony headphones: noise control, EQ, DSEE and battery without the phone app",
+      "Added one shared capability check, so the app and CLI refuse features a device profile does not list",
+      "Moved every control onto one page and removed the legacy client and dead code; 107 tests run without hardware"
+    ],
+    "install": "git clone https://github.com/Sweekrit-B/sony-device-center.git\ncd sony-device-center\ncmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DSONY_REQUIRE_QT=ON\ncmake --build build --parallel\n./build/apps/device-center/sony-device-center",
+    "domains": [
+      "Systems / Robotics"
+    ],
+    "skills": [
+      "C++",
+      "Qt",
+      "QML",
+      "Bluetooth"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Sweekrit-B/sony-device-center"
+      },
+      {
+        "label": "Upstream project",
+        "href": "https://github.com/marconvcm/sony-device-center"
+      }
+    ],
+    "images": [
+      {
+        "src": "project-images/sony-device-center/anc.png",
+        "caption": "Noise Cancelling (simulated headphones)"
+      },
+      {
+        "src": "project-images/sony-device-center/ambient.png",
+        "caption": "Ambient Sound (simulated headphones)"
+      },
+      {
+        "src": "project-images/sony-device-center/settings.png",
+        "caption": "Settings"
+      }
+    ]
   }
 ]
