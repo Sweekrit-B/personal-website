@@ -729,5 +729,41 @@
         "href": "https://github.com/Sweekrit-B/media-tools"
       }
     ]
+  },
+  {
+    "title": "LED Controller",
+    "group": "Tools",
+    "kind": "Linux desktop app",
+    "year": "Fall 2026",
+    "points": [
+      "Controls an LED strip, a sunset lamp and a keyboard's lights from one window",
+      "Talks to the strip and lamp over Bluetooth, and to the keyboard through its USB dongle",
+      "Shows the keyboard's current effect in a 3D preview"
+    ],
+    "install": "git clone https://github.com/Sweekrit-B/led-controller.git\ncd led-controller\npython3 -m venv .venv\n.venv/bin/pip install -r requirements.txt\n.venv/bin/python app.py",
+    "domains": [
+      "Systems / Robotics"
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "Bluetooth LE"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Sweekrit-B/led-controller"
+      }
+    ],
+    "images": [
+      {
+        "src": "project-images/led-controller/keyboard.png",
+        "caption": "Keyboard screen with a 3D preview of the current effect"
+      },
+      {
+        "src": "project-images/led-controller/lamp.png",
+        "caption": "Sunset lamp screen"
+      }
+    ]
   }
 ]
