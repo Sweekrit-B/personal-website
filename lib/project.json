@@ -742,7 +742,8 @@
     ],
     "install": "git clone https://github.com/Sweekrit-B/led-controller.git\ncd led-controller\npython3 -m venv .venv\n.venv/bin/pip install -r requirements.txt\n.venv/bin/python app.py",
     "domains": [
-      "Systems / Robotics"
+      "Systems / Robotics",
+      "Full Stack"
     ],
     "skills": [
       "Python",
