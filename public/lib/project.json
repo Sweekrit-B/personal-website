@@ -779,7 +779,8 @@
     ],
     "install": "git clone https://github.com/Sweekrit-B/sony-device-center.git\ncd sony-device-center\ncmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DSONY_REQUIRE_QT=ON\ncmake --build build --parallel\n./build/apps/device-center/sony-device-center",
     "domains": [
-      "Systems / Robotics"
+      "Systems / Robotics",
+      "Full Stack"
     ],
     "skills": [
       "C++",
