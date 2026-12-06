@@ -812,5 +812,36 @@
         "caption": "Settings"
       }
     ]
+  },
+  {
+    "title": "Isle (fork)",
+    "group": "Tools",
+    "kind": "GNOME Shell extension fork",
+    "year": "Fall 2026",
+    "points": [
+      "Fork of zickrian/isle, a notch-style island for GNOME, with four new tabs",
+      "System: CPU, GPU, memory and battery draw with one-minute sparklines, fan speeds and CoolerControl modes",
+      "ROG, LEDs and Sony: laptop profiles via asusctl, my LED Controller lights and my Sony Device Center headphones",
+      "New tabs live in their own folder and add five lines to upstream files; rule logic has unit tests"
+    ],
+    "domains": [
+      "Systems / Robotics",
+      "Full Stack"
+    ],
+    "skills": [
+      "JavaScript",
+      "GJS",
+      "GNOME Shell"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Sweekrit-B/isle/tree/system-tabs"
+      },
+      {
+        "label": "Upstream project",
+        "href": "https://github.com/zickrian/isle"
+      }
+    ]
   }
 ]
