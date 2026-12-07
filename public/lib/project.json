@@ -634,8 +634,8 @@
     "lead": "The open version of the toolkit I use for my own applications: a tailored resume and cover letter per posting, from your own facts only.",
     "points": [
       "Builds a one-page LaTeX resume and a short cover letter for each job posting",
-      "Uses only facts from your own experience list",
-      "Checks page count, wrapped bullets and margins on the finished PDF"
+      "Uses only facts from your own experience list, kept as one block per job with cautions beside the facts they limit",
+      "Checks page count, wrapped bullets and margins, then audits the PDF for missing posting keywords and figures that do not trace to your list"
     ],
     "install": "claude plugin marketplace add sweekrit-b/resume-tailor\nclaude plugin install resume-tailor@resume-tailor",
     "domains": [
