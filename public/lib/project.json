@@ -255,9 +255,10 @@
     "year": "Spring 2026",
     "lead": "Predicted hantavirus deaths from 10K synthetic patient records; the tree models beat the baseline with statistical significance.",
     "points": [
-      "Joined the records with epidemiology, climate and World Bank data; the baseline without them caught only 18% of deaths",
+      "Joined the records with epidemiology, Open-Meteo climate and World Bank data; the clinical-only baseline caught only 23% of deaths",
       "Cross-validated and grid-searched logistic regression, random forest, XGBoost and LightGBM",
-      "Calibrated LightGBM with an F2/MCC-tuned threshold (0.12) reached F2 = 0.60; McNemar and Cochran's Q gave p < 0.001",
+      "The added context lifted the combined F2 + MCC score from 0.55 to 0.99",
+      "Final model: calibrated LightGBM at a 0.12 threshold, F2 = 0.60; the tree models beat the baseline (McNemar p < 0.001)",
       "SHAP explanations served in a Streamlit demo"
     ],
     "diagram": "hanta",
@@ -504,7 +505,7 @@
     "year": "Summer 2024",
     "lead": "Implemented three core sequence-analysis algorithms in Python.",
     "points": [
-      "Built with UC San Diego School of Medicine",
+      "Peking University online course in bioinformatics algorithms",
       "Needleman–Wunsch alignment scores sequence similarity",
       "Hidden Markov model finds mRNA coding regions",
       "Burrows–Wheeler transform matches sampled reads to sequences"
