@@ -285,7 +285,7 @@
   .f-body .proj .f-diagram { margin-top: var(--s4); }
   .f-body .figure-frame { height: 900px; margin-top: var(--s5); background: transparent; }
 </style>
-  <script type="module" crossorigin src="/personal-website/assets/main-BM8gOqt0.js"></script>
+  <script type="module" crossorigin src="/personal-website/assets/main-DkYM78bU.js"></script>
   <link rel="stylesheet" crossorigin href="/personal-website/assets/main-DuYcHjq2.css">
 </head>
 <body>
@@ -505,7 +505,7 @@ function addGroup(hostId, name, count) {
 }
 function renderProjects(all) {
   for (const [hostId, name] of PROJ_GROUPS) {
-    const items = all.filter((p) => p.group === name)
+    const items = all.filter((p) => p.group === name && !p.hidden)
     const list = addGroup(hostId, name, items.length)
     for (const p of items) addProject(list, p)
   }
@@ -893,7 +893,7 @@ function renderStats(items) {
 }
 
 Promise.all([fetch('lib/resume.json').then((r) => r.json()), fetch('lib/project.json').then((r) => r.json())])
-  .then(([resume, projects]) => { const jobs = renderExperience(resume); renderProjects(projects); renderStats([...projects.filter((p) => p.group !== 'Tools'), ...jobs]) })
+  .then(([resume, projects]) => { const jobs = renderExperience(resume); renderProjects(projects); renderStats([...projects.filter((p) => p.group !== 'Tools' && !p.hidden), ...jobs]) })
   .then(() => (document.readyState === 'complete' ? openFromHash() : addEventListener('load', openFromHash))) // cards need the modules below
   .catch((err) => { document.getElementById('projGroups').innerHTML = `<p class="label" style="padding:10px">Could not load data: ${esc(err.message)}</p>` })
 
