@@ -689,7 +689,7 @@
   {
     "title": "Media Tools",
     "group": "Tools",
-    "kind": "Linux utility",
+    "kind": "Linux",
     "year": "Fall 2026",
     "lead": "Image, PDF, video and audio tools that run entirely on your machine.",
     "points": [
@@ -719,7 +719,7 @@
   {
     "title": "LED Controller",
     "group": "Tools",
-    "kind": "Linux desktop app",
+    "kind": "Linux",
     "year": "Fall 2026",
     "lead": "One Linux app for three sets of lights, synced to music.",
     "points": [
@@ -761,7 +761,7 @@
   {
     "title": "Sony Device Center",
     "group": "Tools",
-    "kind": "Linux fork",
+    "kind": "Linux",
     "year": "Fall 2026",
     "lead": "Sony headphone controls on Linux, without the phone app.",
     "points": [
@@ -810,7 +810,7 @@
   {
     "title": "Isle (fork)",
     "group": "Tools",
-    "kind": "GNOME Shell extension fork",
+    "kind": "Linux",
     "year": "Fall 2026",
     "lead": "Fork of zickrian/isle, a notch-style island for GNOME, with five tabs that control my laptop and devices.",
     "points": [
