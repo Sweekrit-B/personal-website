@@ -778,7 +778,7 @@
     "points": [
       "Linux fork of marconvcm/sony-device-center for Sony headphones: noise control, EQ, DSEE and battery without the phone app",
       "Added one shared capability check, so the app and CLI refuse features a device profile does not list",
-      "Moved every control onto one page and removed the legacy client and dead code; 107 tests run without hardware"
+      "Moved every control onto one page and removed the legacy client and dead code; 110 tests run without hardware"
     ],
     "install": "git clone https://github.com/Sweekrit-B/sony-device-center.git\ncd sony-device-center\ncmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DSONY_REQUIRE_QT=ON\ncmake --build build --parallel\n./build/apps/device-center/sony-device-center",
     "domains": [
@@ -822,10 +822,10 @@
     "kind": "GNOME Shell extension fork",
     "year": "Fall 2026",
     "points": [
-      "Fork of zickrian/isle, a notch-style island for GNOME, with four new tabs",
+      "Fork of zickrian/isle, a notch-style island for GNOME, with five new tabs",
       "System: CPU, GPU, memory and battery draw with one-minute sparklines, fan speeds and CoolerControl modes",
       "ROG: laptop performance profiles, keyboard brightness and charge limit through asusctl",
-      "LEDs and Sony: my LED Controller lights, including sound sync, and my Sony Device Center headphones",
+      "LEDs and Sony: my LED Controller lights, including sound sync, and my Sony Device Center headphones; Sound switches the audio output",
       "New tabs live in their own folder and add five lines to upstream files; rule logic has unit tests"
     ],
     "domains": [
