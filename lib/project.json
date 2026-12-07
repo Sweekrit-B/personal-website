@@ -737,8 +737,9 @@
     "year": "Fall 2026",
     "points": [
       "Controls an LED strip, a sunset lamp and a keyboard's lights from one window",
-      "Talks to the strip and lamp over Bluetooth, and to the keyboard through its USB dongle",
-      "Shows the keyboard's current effect in a 3D preview"
+      "Sound sync: lights follow the music's build-ups, drops and breakdowns, with colors from the Spotify album cover",
+      "Calibrate plays clicks through the speaker and times them with the microphone, so lights match a speaker that plays late",
+      "Runs as a background service with a local API that other apps, like my Isle fork, use to control the lights"
     ],
     "install": "git clone https://github.com/Sweekrit-B/led-controller.git\ncd led-controller\npython3 -m venv .venv\n.venv/bin/pip install -r requirements.txt\n.venv/bin/python app.py",
     "domains": [
@@ -748,7 +749,9 @@
     "skills": [
       "Python",
       "JavaScript",
-      "Bluetooth LE"
+      "Bluetooth LE",
+      "NumPy",
+      "Spotify API"
     ],
     "links": [
       {
@@ -821,7 +824,8 @@
     "points": [
       "Fork of zickrian/isle, a notch-style island for GNOME, with four new tabs",
       "System: CPU, GPU, memory and battery draw with one-minute sparklines, fan speeds and CoolerControl modes",
-      "ROG, LEDs and Sony: laptop profiles via asusctl, my LED Controller lights and my Sony Device Center headphones",
+      "ROG: laptop performance profiles, keyboard brightness and charge limit through asusctl",
+      "LEDs and Sony: my LED Controller lights, including sound sync, and my Sony Device Center headphones",
       "New tabs live in their own folder and add five lines to upstream files; rule logic has unit tests"
     ],
     "domains": [
@@ -841,6 +845,29 @@
       {
         "label": "Upstream project",
         "href": "https://github.com/zickrian/isle"
+      }
+    ],
+    "install": "# Install upstream Isle first, then:\ngit clone -b system-tabs https://github.com/Sweekrit-B/isle.git && cd isle\nD=~/.local/share/gnome-shell/extensions/isle@zickrian.github.io\nrsync -a --delete --exclude schemas/gschemas.compiled gnome-extension/ \"$D\"/\nglib-compile-schemas \"$D/schemas\"",
+    "images": [
+      {
+        "src": "project-images/isle/system.webp",
+        "caption": "System tab"
+      },
+      {
+        "src": "project-images/isle/rog.webp",
+        "caption": "ROG tab"
+      },
+      {
+        "src": "project-images/isle/leds.webp",
+        "caption": "LEDs tab (white)"
+      },
+      {
+        "src": "project-images/isle/leds-color.webp",
+        "caption": "LEDs tab (colour)"
+      },
+      {
+        "src": "project-images/isle/sony.webp",
+        "caption": "Sony tab"
       }
     ]
   }
