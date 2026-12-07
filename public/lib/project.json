@@ -2,7 +2,7 @@
   {
     "title": "Mars Rover Team",
     "group": "Long-Term Projects",
-    "year": "2023–2026",
+    "year": "2024–Present",
     "isRover": true,
     "domains": [
       "Systems / Robotics",
@@ -60,18 +60,13 @@
   {
     "title": "Fruit Fly Connectome RNN",
     "group": "Long-Term Projects",
+    "year": "Fall 2026",
+    "lead": "Took a connectome-constrained RNN from chance to 75% accuracy.",
     "points": [
       "PyTorch RNN with weights initialized from the fruit fly connectome (neuPrint)",
       "Models the T4/T5 circuit that detects motion direction",
       "Training sat at chance (~50%): identical left/right weights trapped the optimizer",
       "Randomized initialization broke the symmetry and reached 75% accuracy"
-    ],
-    "year": "Fall 2026",
-    "lead": "Took a connectome-constrained RNN from chance to 75% accuracy.",
-    "bullets": [
-      "Built a recurrent neural network in PyTorch constrained by real Drosophila connectome data (Janelia neuPrint), modeling the biological T4/T5 motion-detection circuit.",
-      "Improved direction-classification accuracy from chance level (~50%) to ~75% by diagnosing and resolving training failures in the recurrent architecture.",
-      "Identified a symmetry-breaking bug where identical left/right weight initialization created a stable optimization dead-end, unlocking above-chance learning via randomized init."
     ],
     "images": [
       {
@@ -104,8 +99,8 @@
   {
     "title": "ML From Scratch (C++)",
     "group": "Long-Term Projects",
-    "tabs": "ml",
     "year": "Fall 2026",
+    "tabs": "ml",
     "bullets": [
       "Developed linear regression, binary logistic regression, and multiclass (softmax) logistic regression algorithms from scratch in C++; additionally implemented train-test split, matrix operations, & mini-batch gradient descent.",
       "Achieved 90-100% accuracy on Iris/MNIST classification and an RMSE of $69K on California Housing dataset, in-line with standard baselines for these benchmarks.",
@@ -195,17 +190,14 @@
     "title": "LLM Fine-Tuning Efficiency",
     "group": "Quick Projects",
     "year": "Fall 2026",
-    "lead": "Team of 4 (CSE 151B): lowest perplexity from 20 minutes of fine-tuning on a T4.",
+    "lead": "Team of 4: the lowest perplexity from 20 minutes of fine-tuning TinyStories-33M on a T4 GPU.",
     "points": [
-      "Built FP16 mixed precision and a warmup + cosine LR that decays over the time budget",
-      "Length-sorted, pre-tokenized batches: 2.9× more real tokens than the supplied loop",
-      "Validation perplexity 3.145 → 3.061 (−2.7%); hard-token loss down 1.7%",
-      "Ran the baseline comparisons: higher LR, larger batch, every story padded to 384",
-      "Benchmark: loss on the 10% of tokens the base model found hardest (6,852 positions)",
-      "Ablations: the speedups drove most of the gain; LR decay only helped at 20 minutes"
+      "Added FP16 mixed precision, length-sorted pre-tokenized batches and a warmup + cosine LR that decays over the time budget",
+      "Processed 2.9× more real tokens than the supplied training loop",
+      "Validation perplexity 3.145 → 3.061 (−2.7%); loss on the hardest 10% of tokens (6,852 positions) down 1.7%",
+      "Ran the baselines (higher LR, larger batch, every story padded to 384); ablations showed the speedups drove most of the gain"
     ],
     "diagram": "llmft",
-    "description": "Team project for CSE 151B: fine-tuned TinyStories-33M for the lowest held-out perplexity in a 20-minute Colab T4 budget. Added FP16 autocast, length-sorted pre-tokenized batches and a warmup + cosine learning-rate schedule over the time budget, processing 2.9x more real tokens than the supplied loop and lowering validation perplexity from 3.145 to 3.061. Evaluated with the team's hard-token benchmark: loss on the 10% of positions the base model found hardest.",
     "domains": [
       "AI / LLM",
       "Machine Learning"
@@ -222,19 +214,18 @@
   {
     "title": "Climate Projections",
     "group": "Long-Term Projects",
+    "year": "Spring 2026",
+    "lead": "Team scrollytelling site on how tropical storms may change under CMIP6 climate scenarios. I owned the visual design and story arc.",
     "points": [
       "D3.js map and 3D globe of historical and projected tropical storm tracks",
       "Compares storm behavior across CMIP6 climate scenarios",
-      "Time-series and statistical charts put past and present trends in context",
-      "Owned the visual design and story arc of the scrollytelling site"
+      "Time-series and statistical charts put past and present trends in context"
     ],
     "preview": {
       "video": "project-images/climate-projections/preview.mp4",
       "poster": "project-images/climate-projections/poster.jpg",
       "live": "https://nkerudi.github.io/Final-Project-DSC106-/storm_futures/"
     },
-    "year": "Spring 2026",
-    "description": "Built interactive map and 3D globe visualizations in D3.js to display historical and projected tropical storm tracks across multiple CMIP6 climate scenarios, enabling spatial comparison of storm behavior over time. Developed supplementary time-series and statistical charts contextualizing past and present storm trends, translating raw climate model ensemble data into clear, audience-readable graphics. Owned end-to-end visual design and narrative structure of a data-driven scrollytelling experience, ensuring cohesive styling and a guided story arc from historical context through future emissions projections.",
     "domains": [
       "Data Visualization",
       "Data Science"
@@ -261,18 +252,15 @@
   {
     "title": "Hantavirus Modeling",
     "group": "Long-Term Projects",
+    "year": "Spring 2026",
+    "lead": "Predicted hantavirus deaths from 10K synthetic patient records; the tree models beat the baseline with statistical significance.",
     "points": [
-      "Joined 10K synthetic patient records with epidemiology, climate and World Bank data",
-      "A logistic-regression baseline without the added data caught only 18% of deaths",
-      "Cross-validated and grid-searched LR, random forest, XGBoost and LightGBM",
-      "Calibrated LightGBM with an F2/MCC-tuned threshold (0.12) reached F2 = 0.60",
-      "McNemar and Cochran's Q: tree models beat the baseline (p < 0.001)",
+      "Joined the records with epidemiology, climate and World Bank data; the baseline without them caught only 18% of deaths",
+      "Cross-validated and grid-searched logistic regression, random forest, XGBoost and LightGBM",
+      "Calibrated LightGBM with an F2/MCC-tuned threshold (0.12) reached F2 = 0.60; McNemar and Cochran's Q gave p < 0.001",
       "SHAP explanations served in a Streamlit demo"
     ],
     "diagram": "hanta",
-    "lead": "Built a three-stage pipeline to predict hantavirus deaths.",
-    "year": "Spring 2026",
-    "description": "Implemented data cleaning pipelines and feature development for synthetic hantavirus clinical data, incorporating country-based epidemiological information, environmental data, and social metrics sourced from the Open-Meteo and World Bank APIs. Developed and tested a three-stage modeling pipeline for hantavirus mortality prediction, performing baseline classification, hyperparameter tuning, class calibration, and custom threshold tuning across Logistic Regression, Random Forest, XGBoost, and LightGBM. Conducted secondary statistical analysis using McNemar Tests and Cochran's Q Test, and provided interpretation of top predictive features using SHAP.",
     "domains": [
       "Machine Learning",
       "Data Science"
@@ -302,18 +290,15 @@
   {
     "title": "Hotel Booking Analysis",
     "group": "Quick Projects",
+    "year": "Spring 2026",
+    "lead": "Two regressions in R on 119K hotel bookings: what drives cancellations, and what drives nightly price.",
     "points": [
-      "Logistic regression on cancellations, controlling for lead time",
-      "Non-refundable deposits: 287× the odds of cancelling (refundable: 0.57×)",
-      "That near-perfect rate looks like a recording artifact, not real behavior",
-      "Linear model: segment × hotel beat hotel-only on nightly rate (partial F-test)",
+      "Non-refundable deposits showed 287× the odds of cancelling, which I flagged as a likely recording artifact, not real behavior",
+      "Segment × hotel beat a hotel-only model on nightly rate (partial F-test)",
       "Resorts price below city hotels in most segments, down to −€26 for corporate",
-      "Residual diagnostics: all four linear-model assumptions were violated"
+      "Residual diagnostics showed all four linear-model assumptions were violated"
     ],
     "diagram": "hotel",
-    "lead": "Fit two regressions in R on 119K hotel bookings.",
-    "year": "Spring 2026",
-    "description": "Modeled 119K hotel bookings with logistic regression in R to predict cancellations and analyze pricing, finding that non-refundable deposits carry 287x higher cancellation odds. Tested model significance through hypothesis testing and ANOVA, and diagnosed linearity and normality assumptions via residual analysis.",
     "domains": [
       "Data Science"
     ],
@@ -329,16 +314,15 @@
   {
     "title": "Power Outage Prediction",
     "group": "Long-Term Projects",
-    "diagram": "power",
+    "year": "Fall 2025",
+    "lead": "Decision tree and random forest on 1,534 US power outages: accuracy from 57.9% to 69.4% with tuning and feature work.",
     "points": [
-      "Decision tree and random forest on 1,534 outages with 10+ climate/geo features",
-      "k-fold CV and GridSearchCV lifted accuracy from 57.9% to 69.4%",
-      "Engineered seasonal encoding and hurricane flags; cut multicollinearity",
+      "Engineered seasonal encoding and hurricane flags, and cut multicollinearity",
       "Median and probabilistic imputation for missing values",
+      "k-fold cross-validation and GridSearchCV for tuning",
       "Permutation tests, TVD missingness analysis and subgroup fairness checks"
     ],
-    "year": "Fall 2025",
-    "description": "Trained Decision Tree & Random Forest models on 1,534 outages with 10+ climate/geospatial features using k-fold CV & GridSearchCV, improving accuracy from 57.9% → 69.4% (+11.5%). Engineered custom features including seasonal encoding, hurricane binarization, multicollinearity reduction, & applied encoding with median & probabilistic imputation. Performed EDA, permutation testing, & missingness analysis using TVD-based statistics, validating effects on outage duration & fairness via subgroup accuracy testing.",
+    "diagram": "power",
     "domains": [
       "Machine Learning",
       "Data Science"
@@ -366,15 +350,14 @@
   {
     "title": "Aletheia",
     "group": "Quick Projects",
-    "diagram": "aletheia",
-    "points": [
-      "Medical-aid and pill-tracking agentic AI app, built at CalHacks AI 2025",
-      "Letta agents on Claude 4 with drug-lookup and web-search tools",
-      "Insurance grading and pill-label reading with the Gemini API"
-    ],
     "year": "Summer 2025",
+    "lead": "CalHacks AI 2025: an agentic AI app that answers medication questions and reads pill labels.",
+    "points": [
+      "Letta agents on Claude 4 with drug-lookup and web-search tools",
+      "Pill-label reading and insurance grading with the Gemini API"
+    ],
+    "diagram": "aletheia",
     "video": "https://www.youtube.com/watch?v=aNmi3gI5nAk",
-    "description": "Medical aid and pill tracking agentic AI web app, built at CalHacks AI 2025. Developed structured agentic AIs using Letta and Anthropic Claude 4, equipped with custom tools such as drug querying and web search, for personalized user recommendations regarding medicinal questions. Created inference models for insurance company grading and image detection models for label reading with Gemini Generative AI API.",
     "domains": [
       "AI / LLM",
       "Full Stack"
@@ -395,16 +378,15 @@
   {
     "title": "TallyUp",
     "group": "Quick Projects",
-    "diagram": "tally",
+    "year": "Spring 2025",
+    "lead": "LA Hacks 2025: a club finance app that tracks who owes what across nested groups.",
     "points": [
-      "Club finance app with nested groups, built at LA Hacks 2025",
       "MERN backend from scratch with a React Native frontend",
       "MongoDB nested documents for groups, subgroups and per-user balances",
       "Express REST APIs for real-time debt tracking and ledger sync"
     ],
-    "year": "Spring 2025",
+    "diagram": "tally",
     "video": "https://www.youtube.com/watch?v=BPfS8f4Acwg",
-    "description": "Hierarchical club finance tracking app, built at LA Hacks 2025. Built backend from scratch using the MERN stack with React Native frontend; modeled nested groups, subgroups, and per-user balances using MongoDB with relational object structures and nested document design. Engineered RESTful APIs with Express and Axios for real-time debt tracking, custom member assignments, and ledger sync across recursive group trees; tackled bi-directional state-sharing logic between users and nested club structures.",
     "domains": [
       "Full Stack"
     ],
@@ -426,13 +408,13 @@
   {
     "title": "ML Paper Recommender",
     "group": "Quick Projects",
-    "diagram": "paper",
-    "points": [
-      "Search for arXiv papers by abstract",
-      "TF-IDF vectors ranked by cosine similarity"
-    ],
     "year": "Spring 2025",
-    "description": "Used queried ArXIV dataset, TF-IDF vectorization, and cosine similarity to return top search results for scientific papers based on abstract.",
+    "lead": "Search machine learning papers on arXiv by abstract.",
+    "points": [
+      "Filtered a 38K-row arXiv dataset into a corpus of machine learning papers",
+      "Ranks papers by cosine similarity of TF-IDF vectors"
+    ],
+    "diagram": "paper",
     "domains": [
       "Machine Learning",
       "Data Science"
@@ -456,15 +438,14 @@
   {
     "title": "Airline Satisfaction",
     "group": "Quick Projects",
-    "diagram": "airline",
+    "year": "Fall 2024",
+    "lead": "Predicted airline passenger satisfaction from survey data; random forest, KNN and XGBoost reached 96% accuracy.",
     "points": [
       "EDA and visualizations of multidimensional customer data (Seaborn, Matplotlib)",
       "Compared three preprocessing pipelines for prediction accuracy",
-      "Random forest, KNN and XGBoost reached 96% accuracy",
-      "Stakeholder presentation on raising satisfaction and market share"
+      "Presented recommendations for raising satisfaction to stakeholders"
     ],
-    "year": "Fall 2024",
-    "description": "Created data visualization using Seaborn and Matplotlib and performed high-level analysis for multidimensional CSV customer data; proposed and tested three preprocessing pipelines for highest prediction accuracy. Tested various ML models with Scikit-Learn, including Random Forests, KNNs, and XGBoost to develop high accuracy (96%), low error predictions and feature importances, used to draw business insights for customer acquisition. Consolidated findings into final stakeholder presentation providing personalized business suggestions to airline companies to increase customer satisfaction and capture greater market share for maximal profit.",
+    "diagram": "airline",
     "domains": [
       "Machine Learning",
       "Data Science"
@@ -488,13 +469,14 @@
   {
     "title": "To Do List App",
     "group": "Quick Projects",
-    "diagram": "todo",
+    "year": "Fall 2024",
+    "hidden": true,
     "points": [
       "MERN to-do app, built with Triton Software Engineering",
       "Check off, edit and assign tasks to users",
       "MongoDB Atlas backend; API calls tested with Postman"
     ],
-    "year": "Fall 2024",
+    "diagram": "todo",
     "description": "Associated with Triton Software Engineering. Created dynamically-updating to-do list app utilizing the MERN stack, complete with functionality to check and uncheck tasks, edit task information, and assign users. Managed backend database with MongoDB Atlas and tested API calls with Postman.",
     "domains": [
       "Full Stack"
@@ -519,15 +501,15 @@
   {
     "title": "Bioinformatics Algos",
     "group": "Quick Projects",
-    "diagram": "bio",
+    "year": "Summer 2024",
+    "lead": "Implemented three core sequence-analysis algorithms in Python.",
     "points": [
       "Built with UC San Diego School of Medicine",
       "Needleman–Wunsch alignment scores sequence similarity",
       "Hidden Markov model finds mRNA coding regions",
       "Burrows–Wheeler transform matches sampled reads to sequences"
     ],
-    "year": "Summer 2024",
-    "description": "Associated with UC San Diego School of Medicine. Replicated the Needleman-Wunsch algorithm, inputting randomized nucleotide sequences to determine similarity. Built the Hidden Markov Model, determining the existence of mRNA coding regions through probability matrices. Developed the Burrows-Wheeler Algorithm for matching sampled reads to nucleotide sequences via data transformation.",
+    "diagram": "bio",
     "domains": [
       "Data Science"
     ],
@@ -550,13 +532,14 @@
   {
     "title": "Calendar App",
     "group": "Quick Projects",
-    "diagram": "calendar",
+    "year": "Summer 2024",
+    "hidden": true,
     "points": [
       "Android calendar app built on Google Calendar data",
       "Custom form to add events",
       "Sends invites to event guests"
     ],
-    "year": "Summer 2024",
+    "diagram": "calendar",
     "description": "Developed a working Android calendar application; app displays user data from Google Calendar plug-ins, adds calendar events using a custom-made form, and sends invites to event guests.",
     "domains": [
       "Full Stack"
@@ -576,18 +559,17 @@
   {
     "title": "Epidemics.io",
     "group": "Long-Term Projects",
+    "year": "Summer 2024",
+    "lead": "Epidemic simulator built during buildspace s5: 500+ agents spreading a user-defined infection.",
+    "points": [
+      "Mesa and NetworkX agents on torus grids and random networks",
+      "Risk factors for spread are properties of each agent"
+    ],
     "preview": {
       "video": "project-images/epidemics-io/preview.mp4",
       "poster": "project-images/epidemics-io/poster.jpg"
     },
-    "points": [
-      "Epidemic simulator built during buildspace s5",
-      "Mesa and NetworkX model 500+ agents on torus grids and random networks",
-      "Spreads a user-defined infection; risk factors are agent properties"
-    ],
-    "year": "Summer 2024",
     "video": "https://www.youtube.com/watch?v=5DtQ335HXNI",
-    "description": "Associated with buildspace s5. Developed epidemiology simulator using Mesa and NetworkX Python libraries capable of handling 500+ agents in gridded torus maps and randomly-generated network models to showcase the spread of a user-defined infection. Identified key risk factors for disease spread and implemented as agent properties.",
     "domains": [
       "Data Science",
       "Full Stack"
@@ -615,6 +597,7 @@
     "group": "Tools",
     "kind": "Claude Code plugin",
     "year": "Fall 2026",
+    "lead": "A Claude skill that draws publication-quality TikZ diagrams and checks its own renders.",
     "points": [
       "Turns a description, sketch or codebase into a vector diagram for a paper, README or slides",
       "Claude draws in TikZ, scores each render against a rubric and refines it",
@@ -647,6 +630,7 @@
     "group": "Tools",
     "kind": "Claude Code plugin",
     "year": "Fall 2026",
+    "lead": "The open version of the toolkit I use for my own applications: a tailored resume and cover letter per posting, from your own facts only.",
     "points": [
       "Builds a one-page LaTeX resume and a short cover letter for each job posting",
       "Uses only facts from your own experience list",
@@ -682,10 +666,11 @@
     "group": "Tools",
     "kind": "Claude Code plugin",
     "year": "Fall 2026",
+    "lead": "A Claude skill that audits and revises research writing without touching the numbers.",
     "points": [
       "Drafts, audits and revises research reports and proposals",
       "Audits a document against 23 rules and edits only after you agree",
-      "Instructed never to change a number or add a claim"
+      "Rules come from the writing guidelines and report audit of my UC San Diego capstone"
     ],
     "install": "claude plugin marketplace add sweekrit-b/scientific-writing\nclaude plugin install scientific-writing@scientific-writing",
     "domains": [
@@ -706,10 +691,11 @@
     "group": "Tools",
     "kind": "Linux utility",
     "year": "Fall 2026",
+    "lead": "Image, PDF, video and audio tools that run entirely on your machine.",
     "points": [
-      "Local image, PDF, video and audio tools; no files are uploaded",
-      "AI upscaling, format conversion, background removal, PDF editing and transcription",
-      "Works as a desktop app, command-line tools or right-click actions in GNOME Files"
+      "AI upscaling, format conversion, background removal, PDF editing and transcription; no files are uploaded",
+      "Works as a desktop app, command-line tools or right-click actions in GNOME Files",
+      "Built mostly with AI coding tools"
     ],
     "install": "git clone https://github.com/Sweekrit-B/media-tools.git\ncd media-tools\n./install.sh",
     "domains": [
@@ -735,11 +721,13 @@
     "group": "Tools",
     "kind": "Linux desktop app",
     "year": "Fall 2026",
+    "lead": "One Linux app for three sets of lights, synced to music.",
     "points": [
-      "Controls an LED strip, a sunset lamp and a keyboard's lights from one window",
-      "Sound sync: lights follow the music's build-ups, drops and breakdowns, with colors from the Spotify album cover",
-      "Calibrate plays clicks through the speaker and times them with the microphone, so lights match a speaker that plays late",
-      "Runs as a background service with a local API that other apps, like my Isle fork, use to control the lights"
+      "Controls an LED strip, a sunset lamp and a keyboard over Bluetooth and USB",
+      "Sound sync follows build-ups, drops and breakdowns, with colors from the Spotify album cover",
+      "Calibrate times speaker clicks with the microphone, so lights match a speaker that plays late",
+      "Background service with a local API that my Isle fork uses",
+      "Built mostly with AI coding tools"
     ],
     "install": "git clone https://github.com/Sweekrit-B/led-controller.git\ncd led-controller\npython3 -m venv .venv\n.venv/bin/pip install -r requirements.txt\n.venv/bin/python app.py",
     "domains": [
@@ -775,10 +763,13 @@
     "group": "Tools",
     "kind": "Linux fork",
     "year": "Fall 2026",
+    "lead": "Sony headphone controls on Linux, without the phone app.",
     "points": [
-      "Linux fork of marconvcm/sony-device-center for Sony headphones: noise control, EQ, DSEE and battery without the phone app",
-      "Added one shared capability check, so the app and CLI refuse features a device profile does not list",
-      "Moved every control onto one page and removed the legacy client and dead code; 110 tests run without hardware"
+      "Fork of marconvcm/sony-device-center: noise control, EQ, DSEE and battery",
+      "One shared capability check, so the app and CLI refuse features a device profile does not list",
+      "Every control on one page; removed the legacy client and dead code; 110 tests run without hardware",
+      "Not yet tested on physical headphones; screenshots use the built-in simulator",
+      "Built mostly with AI coding tools"
     ],
     "install": "git clone https://github.com/Sweekrit-B/sony-device-center.git\ncd sony-device-center\ncmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DSONY_REQUIRE_QT=ON\ncmake --build build --parallel\n./build/apps/device-center/sony-device-center",
     "domains": [
@@ -821,12 +812,13 @@
     "group": "Tools",
     "kind": "GNOME Shell extension fork",
     "year": "Fall 2026",
+    "lead": "Fork of zickrian/isle, a notch-style island for GNOME, with five tabs that control my laptop and devices.",
     "points": [
-      "Fork of zickrian/isle, a notch-style island for GNOME, with five new tabs",
       "System: CPU, GPU, memory and battery draw with one-minute sparklines, fan speeds and CoolerControl modes",
-      "ROG: laptop performance profiles, keyboard brightness and charge limit through asusctl",
-      "LEDs and Sony: my LED Controller lights, including sound sync, and my Sony Device Center headphones; Sound switches the audio output",
-      "New tabs live in their own folder and add five lines to upstream files; rule logic has unit tests"
+      "ROG: performance profiles, keyboard brightness and charge limit through asusctl",
+      "LEDs, Sony and Sound: my LED Controller lights, my Sony headphones and the audio output",
+      "New tabs live in their own folder and add five lines to upstream files; rule logic has unit tests",
+      "Built mostly with AI coding tools"
     ],
     "domains": [
       "Systems / Robotics",
